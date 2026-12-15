@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-chat-shell-v1",
+  "ontologyApiName": "networkAwaiAppChatShell",
+  "ontologySha256": "64922db1b2679843c8bc092f10b617b15578466abcd8e2e298a8e3f2c78119de",
+  "ontologyMetadataSha256": "1fd19f86e92d2e490bc5b2a500b74d3e165b405b4839777a68ba0608de559d72",
+  "sdkTreeSha256": "a31d7fda24bac52a372f753a01f157a42e684ab380b104aa24341fdcdceccf87",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3671c36defba112f4eae2c212c89242a1cf0fd57d6c106de5910d1bd144de61d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "33a30424f1bac3655dceea3e657feb32f7ca36ad4eaae6d687bf8d082d951dd1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c916713a1c5eb1d5d38f7aa83a696cfcbf8c2647b986f5bbd1fa18965df72789"
+    },
+    {
+      "path": "sdk/ontology/actions/activateGatewayRoute.ts",
+      "sha256": "6f3438a3ac749f5246d75499f7c6fa4fae70a3bf3503eddf19491dd27035372d"
+    },
+    {
+      "path": "sdk/ontology/actions/createChatSession.ts",
+      "sha256": "aa2427a822f7ea930b3994930737255c5d4058d0bb102b4e8c4d86ffbf1ec7d9"
+    },
+    {
+      "path": "sdk/ontology/actions/signInIdentity.ts",
+      "sha256": "f14336b15dd2bdc8ec01d6c0055362dc73acf86b0400f8c6c73913e27a5fe47e"
+    },
+    {
+      "path": "sdk/ontology/actions/submitSodaiForm.ts",
+      "sha256": "772c5a11401d387e7690313b807834c040936cff679ba838bd3b6c655424ab32"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyCaptcha.ts",
+      "sha256": "4a411140e34edd5fd7e584a34b0488d337c27d23dc6026d6566e8a7af0ebfe7f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "437026b61f6268dd99f31cbb743513bbf6977ff948297450a12abbae5a3eb8af"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8d335d93fea7f3b4e9494eabb30eee628d514d71556eff008733c8608556ee7a"
+    },
+    {
+      "path": "sdk/ontology/objects/AgentGatewayRoute.ts",
+      "sha256": "1b91abdca52e6fadfc10a5ad5b36cf0362608326d90d1ef982288d7bee5422cd"
+    },
+    {
+      "path": "sdk/ontology/objects/AuthIdentity.ts",
+      "sha256": "935f18b094f657878024855e3c5c2f6a54492b7f3eeae665ec79aaf8c15cc8c5"
+    },
+    {
+      "path": "sdk/ontology/objects/CaptchaChallenge.ts",
+      "sha256": "c113265cfb6e7e280ad39a19b4b46e4df5ef1e4415cadde8b13a0a2fd4046654"
+    },
+    {
+      "path": "sdk/ontology/objects/ChatMessage.ts",
+      "sha256": "7e3cb86a62b6683f3c4b72cadcb4d299c926a542626b761ceb598cf62d2d3ffc"
+    },
+    {
+      "path": "sdk/ontology/objects/ChatSession.ts",
+      "sha256": "298124c8f685e7f6504ba3d82ebff30dfe32a18db945cdf9c591cf78ef33b064"
+    },
+    {
+      "path": "sdk/ontology/objects/SodaiSubmission.ts",
+      "sha256": "dca4e946fde4f889869550b0cb7d3a1e11f4d512c746309bf644f3d98c9e1b31"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
