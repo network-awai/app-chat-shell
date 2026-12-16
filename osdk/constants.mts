@@ -1,7 +1,7 @@
-export const REPO_FULL_NAME = "network-awai/app-chat-shell" as const;
-export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-chat-shell-v1" as const;
+export const REPO_FULL_NAME = "network-awai/app-yoro" as const;
+export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-yoro-v1" as const;
 export const ONTOLOGY_NAMESPACE = "network.awai.etzhayyimchatshell" as const;
-export const ONTOLOGY_API_NAME = "networkAwaiAppChatShell" as const;
+export const ONTOLOGY_API_NAME = "networkAwaiAppYoro" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Etzhayyim Chat Shell Ontology" as const;
 export const ONTOLOGY_SUMMARY = "Governed ontology for the etzhayyim chat shell covering identity, agent routing, chat sessions, CAPTCHA verification, and Sodai form submissions." as const;
 export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
@@ -27,7 +27,7 @@ export const CROSS_ONTOLOGY_LINKS = [
   }
 ] as const;
 export const MD_DOCS_INDEXED = 3 as const;
-export const SDK_PACKAGE_NAME = "@itonami/etzhayyim-chat-shell-osdk/1" as const;
+export const SDK_PACKAGE_NAME = "@itonami/app-yoro-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;

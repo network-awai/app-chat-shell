@@ -1,4 +1,4 @@
-;; app-chat-shell — itonami（dapp）の aiueos アプリ記述子（notes.edn 形）。
+;; app-yoro — itonami（dapp）の aiueos アプリ記述子（notes.edn 形）。
 ;; 判定コアは aiueos/chat_captcha.cljk（CAPTCHA 非突破・ward 境界・field-map）。
 ;; 正本は lg/clj/src/lg_chat/sodai_fields.cljk（SSoT）。pure（:effects #{}）。
 {:aiueos/component :app/chat-captcha

@@ -1,11 +1,11 @@
-# app-chat-shell（CAPTCHA 非突破）— itonami（dapp）上の分散型設計
+# app-yoro（CAPTCHA 非突破）— itonami（dapp）上の分散型設計
 
 状態: 第 1 スライス実装（2026-10-20）。正本はこの文書。
 追跡: Linear JUN-128（親 JUN-116）。
 
 ## 位置づけ
 
-app-chat-shell はチャット面 + **渋谷区 粗大ごみ 公式フォームの操作**
+app-yoro はチャット面 + **渋谷区 粗大ごみ 公式フォームの操作**
 （lg-chat の sodai_submit graph / sodai_fields）。フォームの field-map と
 CAPTCHA マーカーの SSoT が `sodai_fields.cljk`。
 
