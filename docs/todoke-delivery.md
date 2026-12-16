@@ -37,8 +37,9 @@ changes. Output goes to `.agent-output/todoke-check.*`.
 
 The messenger's OSDK ontology is kept verbatim in
 `archive/cloud-itonami-app-itonami-messenger/osdk/`. It is not merged into
-`osdk/` by this change; the mapping below is the input for the Yoro ontology
-(Space / Message / Thread / Member), which is edited separately.
+`osdk/` itself; the chat-facing part of the mapping below is in the Yoro
+ontology since network-awai/app-yoro#8 (see `osdk/README.md`). The delivery-layer
+records (PasskeySeal and the hosts) stay in todoke and are not in `osdk/`.
 
 | Messenger type or action | Yoro type | Notes |
 |---|---|---|
@@ -50,5 +51,5 @@ The messenger's OSDK ontology is kept verbatim in
 | `OtehonDeliveryHost` | `todoke/OtehonDeliveryHost` | Delivery-layer record; no chat equivalent. |
 | `SnapshotHost` | `todoke/SnapshotHost` | Delivery-layer record; snapshot versions only increase. |
 | `create-messenger-session` | create a direct-message `Space` | |
-| `revoke-private-message` | `todoke/revoke-message` on a `Message` | Propagates through snapshots. |
+| `revoke-private-message` | `revoke-message` action on `Message` | Sets the Message to revoked and clears its text; cannot be undone, and edits or reactions on it fail with `MESSAGE_REVOKED`. todoke propagates the revocation through snapshots. |
 | `apply-passkey-seal`, `capture-snapshot`, `register-browser-delivery-host` | `todoke/*` actions | Delivery-layer actions. |
