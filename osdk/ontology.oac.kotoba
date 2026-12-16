@@ -6,66 +6,69 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "network-awai/app-chat-shell")
   (:iri-base "https://itonami.cloud/ns/etzhayyim-chat-shell#")
-
-  (class :etzhayyim-chat-shell/ChatSession
-    (:extends [:kotoba/Resource])
-    (:implements [:etzhayyim-chat-shell/DomainGovernedArtifact])
-    (:primary-key :etzhayyim-chat-shell/entityId)
-    (:required [:etzhayyim-chat-shell/entityId :etzhayyim-chat-shell/actorDid :etzhayyim-chat-shell/modelId :etzhayyim-chat-shell/startedAt :etzhayyim-chat-shell/messageCount :etzhayyim-chat-shell/isActive])
-    (:invariant "A ChatSession must have at least one ChatMessage before it can be marked inactive.")
-    (:meaning "Governs the state transitions of a ChatSession from creation through active interaction to archival."))
-
-  (class :etzhayyim-chat-shell/ChatMessage
-    (:extends [:kotoba/Resource])
-    (:implements [:etzhayyim-chat-shell/DomainGovernedArtifact])
-    (:primary-key :etzhayyim-chat-shell/entityId)
-    (:required [:etzhayyim-chat-shell/entityId :etzhayyim-chat-shell/sessionId :etzhayyim-chat-shell/role :etzhayyim-chat-shell/content :etzhayyim-chat-shell/language :etzhayyim-chat-shell/sentAt])
-    (:invariant "No ChatSession or SodaiSubmission may be created without a verified CaptchaChallenge.")
-    (:meaning "Enforces bot-prevention gating on session creation and sodai submission endpoints."))
-
-  (class :etzhayyim-chat-shell/CaptchaChallenge
-    (:extends [:kotoba/Resource])
-    (:implements [:etzhayyim-chat-shell/DomainGovernedArtifact])
-    (:primary-key :etzhayyim-chat-shell/entityId)
-    (:required [:etzhayyim-chat-shell/entityId :etzhayyim-chat-shell/challengeType :etzhayyim-chat-shell/wasmProvenance :etzhayyim-chat-shell/issuedAt :etzhayyim-chat-shell/isSolved :etzhayyim-chat-shell/publicationId])
-    (:invariant "Every ChatSession and SodaiSubmission must reference an AuthIdentity with isSignedIn equal to true.")
-    (:meaning "Ensures that all actions within a session or submission are attributable to a verified AuthIdentity."))
-
-  (class :etzhayyim-chat-shell/SodaiSubmission
-    (:extends [:kotoba/Resource])
-    (:implements [:etzhayyim-chat-shell/DomainGovernedArtifact])
-    (:primary-key :etzhayyim-chat-shell/entityId)
-    (:required [:etzhayyim-chat-shell/entityId :etzhayyim-chat-shell/formId :etzhayyim-chat-shell/submitterDid :etzhayyim-chat-shell/submittedAt :etzhayyim-chat-shell/fieldCount :etzhayyim-chat-shell/isApproved])
-    (:invariant "An AgentGatewayRoute must have isActive equal to true and a latencyMs below 5000 to accept new ChatSessions.")
-    (:meaning "Manages the resolution of MCP message routing through AgentGatewayRoute to downstream agent endpoints."))
-
-  (class :etzhayyim-chat-shell/AgentGatewayRoute
-    (:extends [:kotoba/Resource])
-    (:implements [:etzhayyim-chat-shell/DomainGovernedArtifact])
-    (:primary-key :etzhayyim-chat-shell/entityId)
-    (:required [:etzhayyim-chat-shell/entityId :etzhayyim-chat-shell/routerUrl :etzhayyim-chat-shell/agentUrl :etzhayyim-chat-shell/isActive :etzhayyim-chat-shell/lastHealthCheck :etzhayyim-chat-shell/latencyMs])
-    (:invariant "The language field on ChatMessage must match the locale field on the associated AuthIdentity.")
-    (:meaning "Maintains language consistency across ChatMessage, AuthIdentity, and UI rendering contexts."))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :etzhayyim-chat-shell/AuthIdentity
     (:extends [:kotoba/Resource])
-    (:implements [:etzhayyim-chat-shell/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :etzhayyim-chat-shell/entityId)
-    (:required [:etzhayyim-chat-shell/entityId :etzhayyim-chat-shell/actorDid :etzhayyim-chat-shell/authnUrl :etzhayyim-chat-shell/signedInAt :etzhayyim-chat-shell/isSignedIn :etzhayyim-chat-shell/locale])
+    (:required [:etzhayyim-chat-shell/entityId :etzhayyim-chat-shell/actorDid :etzhayyim-chat-shell/displayName :etzhayyim-chat-shell/authnUrl :etzhayyim-chat-shell/sessionActive :etzhayyim-chat-shell/lastAuthTimestamp])
+    (:invariant "Every ChatSession and SodaiSubmission must be linked to exactly one AuthIdentity whose sessionActive is true.")
+    (:meaning "Enforces that every chat session and Sodai submission is traceable to a verified AuthIdentity with a valid DID."))
+
+  (class :etzhayyim-chat-shell/AgentGatewayRoute
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :etzhayyim-chat-shell/entityId)
+    (:required [:etzhayyim-chat-shell/entityId :etzhayyim-chat-shell/routeName :etzhayyim-chat-shell/agentUrl :etzhayyim-chat-shell/mcpRouterUrl :etzhayyim-chat-shell/activationTimestamp])
+    (:invariant "An AgentGatewayRoute with egressPermitted=false must not have any downstream MCP router calls.")
+    (:meaning "Governs whether an AgentGatewayRoute permits outbound egress based on the Green-Cross ADR-2608130100 posture."))
+
+  (class :etzhayyim-chat-shell/ChatSession
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :etzhayyim-chat-shell/entityId)
+    (:required [:etzhayyim-chat-shell/entityId :etzhayyim-chat-shell/sessionTitle :etzhayyim-chat-shell/modelId :etzhayyim-chat-shell/messageCount :etzhayyim-chat-shell/isActive :etzhayyim-chat-shell/createdTimestamp])
+    (:invariant "A ChatSession with isActive=true must have at least one linked CaptchaChallenge with isVerified=true.")
+    (:meaning "Ensures that chat sessions cannot proceed without a verified CAPTCHA challenge when admission control is required."))
+
+  (class :etzhayyim-chat-shell/ChatMessage
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :etzhayyim-chat-shell/entityId)
+    (:required [:etzhayyim-chat-shell/entityId :etzhayyim-chat-shell/content :etzhayyim-chat-shell/role :etzhayyim-chat-shell/tokenCount :etzhayyim-chat-shell/sentTimestamp])
+    (:invariant "A SodaiSubmission with normalized=true must have a non-null submittedTimestamp and fieldCount > 0.")
+    (:meaning "Guarantees that all Sodai submissions are either raw or LLM-normalized with a recorded validation digest."))
+
+  (class :etzhayyim-chat-shell/CaptchaChallenge
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :etzhayyim-chat-shell/entityId)
+    (:required [:etzhayyim-chat-shell/entityId :etzhayyim-chat-shell/challengeType :etzhayyim-chat-shell/difficulty :etzhayyim-chat-shell/isVerified :etzhayyim-chat-shell/issuedTimestamp])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An authenticated identity record managed through the authn service with DID-based verification."))
+    (:meaning "A CAPTCHA verification challenge issued by the aiueos chat-captcha WASM module for admission control."))
+
+  (class :etzhayyim-chat-shell/SodaiSubmission
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :etzhayyim-chat-shell/entityId)
+    (:required [:etzhayyim-chat-shell/entityId :etzhayyim-chat-shell/formId :etzhayyim-chat-shell/fieldCount :etzhayyim-chat-shell/normalized :etzhayyim-chat-shell/submittedTimestamp])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A structured form submission (Sodai) captured through the chat shell wizard, with field-level validation and LLM-assisted normalization."))
 
   (relation :etzhayyim-chat-shell/sessionMessages
     (:from :etzhayyim-chat-shell/ChatSession)
     (:to :etzhayyim-chat-shell/ChatMessage)
-    (:foreign-key :etzhayyim-chat-shell/entityId))
-
-  (relation :etzhayyim-chat-shell/sessionCaptcha
-    (:from :etzhayyim-chat-shell/ChatSession)
-    (:to :etzhayyim-chat-shell/CaptchaChallenge)
     (:foreign-key :etzhayyim-chat-shell/entityId))
 
   (relation :etzhayyim-chat-shell/identitySessions
@@ -73,44 +76,61 @@
     (:to :etzhayyim-chat-shell/ChatSession)
     (:foreign-key :etzhayyim-chat-shell/entityId))
 
-  (relation :etzhayyim-chat-shell/identitySubmissions
+  (relation :etzhayyim-chat-shell/identityRoutes
+    (:from :etzhayyim-chat-shell/AuthIdentity)
+    (:to :etzhayyim-chat-shell/AgentGatewayRoute)
+    (:foreign-key :etzhayyim-chat-shell/entityId))
+
+  (relation :etzhayyim-chat-shell/sessionCaptchaChallenges
+    (:from :etzhayyim-chat-shell/ChatSession)
+    (:to :etzhayyim-chat-shell/CaptchaChallenge)
+    (:foreign-key :etzhayyim-chat-shell/entityId))
+
+  (relation :etzhayyim-chat-shell/identitySodaiSubmissions
     (:from :etzhayyim-chat-shell/AuthIdentity)
     (:to :etzhayyim-chat-shell/SodaiSubmission)
     (:foreign-key :etzhayyim-chat-shell/entityId))
 
-  (relation :etzhayyim-chat-shell/routeAgentSessions
-    (:from :etzhayyim-chat-shell/AgentGatewayRoute)
-    (:to :etzhayyim-chat-shell/ChatSession)
-    (:foreign-key :etzhayyim-chat-shell/entityId))
+  (cross-relation :etzhayyim-chat-shell/etzhayyimChatShellToRepositoryAnchor
+    (:from :etzhayyim-chat-shell/AuthIdentity)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :etzhayyim-chat-shell/repositoryAnchorId))
 
-  (action :etzhayyim-chat-shell/create-chat-session
-    (:target :etzhayyim-chat-shell/ChatSession)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Initiates a new chat session for an authenticated identity, binding the actor DID and selecting the default model."))
-
-  (action :etzhayyim-chat-shell/verify-captcha
-    (:target :etzhayyim-chat-shell/CaptchaChallenge)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Validates a solved captcha challenge against the WASM aiueos module and marks it as resolved."))
-
-  (action :etzhayyim-chat-shell/submit-sodai-form
-    (:target :etzhayyim-chat-shell/SodaiSubmission)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Records a completed sodai form submission with field normalization and ward assignment."))
-
-  (action :etzhayyim-chat-shell/activate-gateway-route
-    (:target :etzhayyim-chat-shell/AgentGatewayRoute)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Enables or disables an agent gateway route and triggers a health check against the MCP router."))
+  (cross-relation :etzhayyim-chat-shell/etzhayyimChatShellToCanonicalParent
+    (:from :etzhayyim-chat-shell/AuthIdentity)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :etzhayyim-chat-shell/canonicalTargetId))
 
   (action :etzhayyim-chat-shell/sign-in-identity
     (:target :etzhayyim-chat-shell/AuthIdentity)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Authenticates a user identity via the authn service and records the sign-in timestamp and locale preference."))
+    (:meaning "Authenticate a user or agent via the etzhayyim authn service and create or update an identity record."))
+
+  (action :etzhayyim-chat-shell/create-chat-session
+    (:target :etzhayyim-chat-shell/ChatSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initialize a new chat session bound to an authenticated identity with a specified model."))
+
+  (action :etzhayyim-chat-shell/verify-captcha
+    (:target :etzhayyim-chat-shell/CaptchaChallenge)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Validate a CAPTCHA challenge response against the aiueos WASM verifier and mark it as verified."))
+
+  (action :etzhayyim-chat-shell/submit-sodai-form
+    (:target :etzhayyim-chat-shell/SodaiSubmission)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a completed Sodai form submission with field normalization and validation digest."))
+
+  (action :etzhayyim-chat-shell/activate-gateway-route
+    (:target :etzhayyim-chat-shell/AgentGatewayRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enable an agent gateway route for egress-allowed MCP message routing."))
 
 )

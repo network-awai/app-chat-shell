@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateGatewayRoute {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activationTimestamp: {
+      displayName: 'ActivationTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     agentUrl: {
       displayName: 'AgentUrl';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,26 +59,26 @@ export namespace activateGatewayRoute {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    mcpRouterUrl: {
+      displayName: 'McpRouterUrl';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
-    lastHealthCheck: {
-      displayName: 'LastHealthCheck';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    latencyMs: {
-      displayName: 'LatencyMs';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    routerUrl: {
-      displayName: 'RouterUrl';
+    routeName: {
+      displayName: 'RouteName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,10 +98,14 @@ export namespace activateGatewayRoute {
   };
 
   /**
-   * Enables or disables an agent gateway route and triggers a health check against the MCP router.
+   * Enable an agent gateway route for egress-allowed MCP message routing.
    */
   export interface Params {
+    readonly activationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly agentUrl: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +117,13 @@ export namespace activateGatewayRoute {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly mcpRouterUrl: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastHealthCheck?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly latencyMs?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly routerUrl: ActionParam.PrimitiveType<'string'>;
+    readonly routeName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace activateGatewayRoute {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Enables or disables an agent gateway route and triggers a health check against the MCP router.
+     * Enable an agent gateway route for egress-allowed MCP message routing.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateGatewayRoute.Params,
@@ -132,29 +148,31 @@ export namespace activateGatewayRoute {
 }
 
 /**
- * Enables or disables an agent gateway route and triggers a health check against the MCP router.
+ * Enable an agent gateway route for egress-allowed MCP message routing.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [activationTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} agentUrl
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastHealthCheck]
- * @param {ActionParam.PrimitiveType<"double">} [latencyMs]
- * @param {ActionParam.PrimitiveType<"string">} routerUrl
+ * @param {ActionParam.PrimitiveType<"string">} mcpRouterUrl
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} routeName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activateGatewayRoute extends ActionDefinition<activateGatewayRoute.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateGatewayRoute';
-    description: 'Enables or disables an agent gateway route and triggers a health check against the MCP router.';
+    description: 'Enable an agent gateway route for egress-allowed MCP message routing.';
     displayName: 'Activate Gateway Route';
     modifiedEntities: {
       AgentGatewayRoute: {

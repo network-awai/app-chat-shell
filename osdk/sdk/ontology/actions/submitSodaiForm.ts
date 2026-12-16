@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitSodaiForm {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -38,7 +44,7 @@ export namespace submitSodaiForm {
     fieldCount: {
       displayName: 'FieldCount';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
     formId: {
@@ -53,23 +59,29 @@ export namespace submitSodaiForm {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    normalized: {
+      displayName: 'Normalized';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    submittedAt: {
-      displayName: 'SubmittedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    submitterDid: {
-      displayName: 'SubmitterDid';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    submittedTimestamp: {
+      displayName: 'SubmittedTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +98,11 @@ export namespace submitSodaiForm {
   };
 
   /**
-   * Records a completed sodai form submission with field normalization and ward assignment.
+   * Record a completed Sodai form submission with field normalization and validation digest.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,17 +111,19 @@ export namespace submitSodaiForm {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fieldCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly fieldCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly formId: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly normalized: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly submittedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly submitterDid: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly submittedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace submitSodaiForm {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a completed sodai form submission with field normalization and ward assignment.
+     * Record a completed Sodai form submission with field normalization and validation digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitSodaiForm.Params,
@@ -132,30 +148,32 @@ export namespace submitSodaiForm {
 }
 
 /**
- * Records a completed sodai form submission with field normalization and ward assignment.
+ * Record a completed Sodai form submission with field normalization and validation digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} [fieldCount]
+ * @param {ActionParam.PrimitiveType<"integer">} fieldCount
  * @param {ActionParam.PrimitiveType<"string">} formId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"timestamp">} submittedAt
- * @param {ActionParam.PrimitiveType<"string">} submitterDid
+ * @param {ActionParam.PrimitiveType<"boolean">} normalized
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [submittedTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitSodaiForm extends ActionDefinition<submitSodaiForm.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitSodaiForm';
-    description: 'Records a completed sodai form submission with field normalization and ward assignment.';
-    displayName: 'Submit Sōdai Form';
+    description: 'Record a completed Sodai form submission with field normalization and validation digest.';
+    displayName: 'Submit Sodai Form';
     modifiedEntities: {
       SodaiSubmission: {
         created: true;

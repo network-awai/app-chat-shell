@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ChatSession } from './ChatSession.js';
+import type { AuthIdentity } from './AuthIdentity.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,44 @@ import type {
 
 export namespace AgentGatewayRoute {
   export type PropertyKeys =
+    | 'activationTimestamp'
     | 'agentUrl'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastHealthCheck'
-    | 'latencyMs'
-    | 'routerUrl'
+    | 'mcpRouterUrl'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'routeName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly routedSessions: ChatSession.ObjectSet;
+    readonly identity: $SingleLinkAccessor<AuthIdentity>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'ActivationTimestamp'
+     */
+    readonly activationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'AgentUrl'
      */
     readonly agentUrl: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +88,27 @@ export namespace AgentGatewayRoute {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'McpRouterUrl'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mcpRouterUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastHealthCheck'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastHealthCheck: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LatencyMs'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly latencyMs: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouterUrl'
+     *   display name: 'RouteName'
      */
-    readonly routerUrl: $PropType['string'] | undefined;
+    readonly routeName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface AgentGatewayRoute extends $ObjectTypeDefinition {
     strictProps: AgentGatewayRoute.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AgentGatewayRoute';
-    description: 'A routing configuration that maps MCP message requests to downstream agent endpoints via the agent gateway.';
+    description: 'A routing configuration that maps agent identities to MCP gateway endpoints for chat and tool invocation.';
     displayName: 'Agent Gateway Route';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface AgentGatewayRoute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      routedSessions: $ObjectMetadata.Link<ChatSession, true>;
+      identity: $ObjectMetadata.Link<AuthIdentity, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,21 @@ export interface AgentGatewayRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ActivationTimestamp'
+       */
+      activationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'AgentUrl'
        */
       agentUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +223,27 @@ export interface AgentGatewayRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'McpRouterUrl'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mcpRouterUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastHealthCheck'
+       *   display name: 'OntologyVerificationState'
        */
-      lastHealthCheck: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LatencyMs'
+       *   display name: 'RepositoryAnchorId'
        */
-      latencyMs: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouterUrl'
+       *   display name: 'RouteName'
        */
-      routerUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      routeName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

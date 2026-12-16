@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,146 +34,118 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-chat-shell under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objChatSession = defineObject({
-  apiName: "ChatSession",
-  displayName: "Chat Session",
-  pluralDisplayName: "Chat Sessions",
-  description: "A single conversational session between a user and the AI agent, tracked through the chat API route.",
+export const objAuthIdentity = defineObject({
+  apiName: "AuthIdentity",
+  displayName: "Authentication Identity",
+  pluralDisplayName: "Authentication Identitys",
+  description: "A verified identity record representing a user or agent authenticated via the etzhayyim authn service.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     actorDid: str(),
-    modelId: str(),
-    startedAt: ts(),
-    messageCount: int(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objChatMessage = defineObject({
-  apiName: "ChatMessage",
-  displayName: "Chat Message",
-  pluralDisplayName: "Chat Messages",
-  description: "An individual message (user or agent) within a chat session, routed through the MCP agent gateway.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sessionId: str(),
-    role: str(),
-    content: str(),
-    language: str(),
-    sentAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objCaptchaChallenge = defineObject({
-  apiName: "CaptchaChallenge",
-  displayName: "Captcha Challenge",
-  pluralDisplayName: "Captcha Challenges",
-  description: "A CAPTCHA verification challenge generated via the WASM-based aiueos captcha module for bot prevention.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    challengeType: str(),
-    wasmProvenance: str(),
-    issuedAt: ts(),
-    isSolved: bool(),
-    publicationId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSodaiSubmission = defineObject({
-  apiName: "SodaiSubmission",
-  displayName: "Sōdai Submission",
-  pluralDisplayName: "Sōdai Submissions",
-  description: "A sodai (sōdai) form submission record capturing structured data entry through the wizard workflow.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    formId: str(),
-    submitterDid: str(),
-    submittedAt: ts(),
-    fieldCount: int(),
-    isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    displayName: str(),
+    authnUrl: str(),
+    sessionActive: bool(),
+    lastAuthTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,45 +155,128 @@ export const objAgentGatewayRoute = defineObject({
   apiName: "AgentGatewayRoute",
   displayName: "Agent Gateway Route",
   pluralDisplayName: "Agent Gateway Routes",
-  description: "A routing configuration that maps MCP message requests to downstream agent endpoints via the agent gateway.",
+  description: "A routing configuration that maps agent identities to MCP gateway endpoints for chat and tool invocation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    routerUrl: str(),
+    routeName: str(),
     agentUrl: str(),
-    isActive: bool(),
-    lastHealthCheck: ts(),
-    latencyMs: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    mcpRouterUrl: str(),
+    activationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objAuthIdentity = defineObject({
-  apiName: "AuthIdentity",
-  displayName: "Auth Identity",
-  pluralDisplayName: "Auth Identitys",
-  description: "An authenticated identity record managed through the authn service with DID-based verification.",
+export const objChatSession = defineObject({
+  apiName: "ChatSession",
+  displayName: "Chat Session",
+  pluralDisplayName: "Chat Sessions",
+  description: "A conversational session between a user identity and an AI agent, tracking lifecycle and model configuration.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    actorDid: str(),
-    authnUrl: str(),
-    signedInAt: ts(),
-    isSignedIn: bool(),
-    locale: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sessionTitle: str(),
+    modelId: str(),
+    messageCount: int(),
+    isActive: bool(),
+    createdTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objChatMessage = defineObject({
+  apiName: "ChatMessage",
+  displayName: "Chat Message",
+  pluralDisplayName: "Chat Messages",
+  description: "An individual message within a chat session, authored by either the user or the agent.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    content: str(),
+    role: str(),
+    tokenCount: int(),
+    sentTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objCaptchaChallenge = defineObject({
+  apiName: "CaptchaChallenge",
+  displayName: "CAPTCHA Challenge",
+  pluralDisplayName: "CAPTCHA Challenges",
+  description: "A CAPTCHA verification challenge issued by the aiueos chat-captcha WASM module for admission control.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    challengeType: str(),
+    difficulty: dbl(),
+    isVerified: bool(),
+    issuedTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSodaiSubmission = defineObject({
+  apiName: "SodaiSubmission",
+  displayName: "Sodai Submission",
+  pluralDisplayName: "Sodai Submissions",
+  description: "A structured form submission (Sodai) captured through the chat shell wizard, with field-level validation and LLM-assisted normalization.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    formId: str(),
+    fieldCount: int(),
+    normalized: bool(),
+    submittedTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -237,29 +295,6 @@ export const linkSessionMessages = defineLink({
   },
   toMany: {
     object: objChatMessage,
-    metadata: {
-      apiName: "session",
-      displayName: "session",
-      pluralDisplayName: "session",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkSessionCaptcha = defineLink({
-  apiName: "sessionCaptcha",
-  one: {
-    object: objChatSession,
-    metadata: {
-      apiName: "captchaChallenges",
-      displayName: "captchaChallenges",
-      pluralDisplayName: "captchaChallenges",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objCaptchaChallenge,
     metadata: {
       apiName: "session",
       displayName: "session",
@@ -293,14 +328,60 @@ export const linkIdentitySessions = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkIdentitySubmissions = defineLink({
-  apiName: "identitySubmissions",
+export const linkIdentityRoutes = defineLink({
+  apiName: "identityRoutes",
   one: {
     object: objAuthIdentity,
     metadata: {
-      apiName: "submissions",
-      displayName: "submissions",
-      pluralDisplayName: "submissions",
+      apiName: "routes",
+      displayName: "routes",
+      pluralDisplayName: "routes",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAgentGatewayRoute,
+    metadata: {
+      apiName: "identity",
+      displayName: "identity",
+      pluralDisplayName: "identity",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSessionCaptchaChallenges = defineLink({
+  apiName: "sessionCaptchaChallenges",
+  one: {
+    object: objChatSession,
+    metadata: {
+      apiName: "captchaChallenges",
+      displayName: "captchaChallenges",
+      pluralDisplayName: "captchaChallenges",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCaptchaChallenge,
+    metadata: {
+      apiName: "session",
+      displayName: "session",
+      pluralDisplayName: "session",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkIdentitySodaiSubmissions = defineLink({
+  apiName: "identitySodaiSubmissions",
+  one: {
+    object: objAuthIdentity,
+    metadata: {
+      apiName: "sodaiSubmissions",
+      displayName: "sodaiSubmissions",
+      pluralDisplayName: "sodaiSubmissions",
       visibility: "NORMAL",
     },
   },
@@ -316,40 +397,82 @@ export const linkIdentitySubmissions = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRouteAgentSessions = defineLink({
-  apiName: "routeAgentSessions",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "etzhayyimChatShellToRepositoryAnchor",
   one: {
-    object: objAgentGatewayRoute,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "routedSessions",
-      displayName: "routedSessions",
-      pluralDisplayName: "routedSessions",
+      apiName: "etzhayyimChatShellGovernedRecords",
+      displayName: "etzhayyimChatShellGovernedRecords",
+      pluralDisplayName: "etzhayyimChatShellGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objChatSession,
+    object: objAuthIdentity,
     metadata: {
-      apiName: "route",
-      displayName: "route",
-      pluralDisplayName: "route",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "etzhayyimChatShellToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "etzhayyimChatShellDomainItems",
+      displayName: "etzhayyimChatShellDomainItems",
+      pluralDisplayName: "etzhayyimChatShellDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAuthIdentity,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionSignInIdentity = defineCreateObjectAction({
+  objectType: objAuthIdentity,
+  apiName: "sign-in-identity",
+  displayName: "Sign In Identity",
+  description: "Authenticate a user or agent via the etzhayyim authn service and create or update an identity record.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    actorDid: reqStr(),
+    displayName: reqStr(),
+    authnUrl: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionCreateChatSession = defineCreateObjectAction({
   objectType: objChatSession,
   apiName: "create-chat-session",
   displayName: "Create Chat Session",
-  description: "Initiates a new chat session for an authenticated identity, binding the actor DID and selecting the default model.",
+  description: "Initialize a new chat session bound to an authenticated identity with a specified model.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    actorDid: reqStr(),
+    sessionTitle: reqStr(),
     modelId: reqStr(),
-    startedAt: reqTs(),
+    messageCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -361,14 +484,14 @@ export const actionCreateChatSession = defineCreateObjectAction({
 export const actionVerifyCaptcha = defineCreateObjectAction({
   objectType: objCaptchaChallenge,
   apiName: "verify-captcha",
-  displayName: "Verify Captcha",
-  description: "Validates a solved captcha challenge against the WASM aiueos module and marks it as resolved.",
+  displayName: "Verify CAPTCHA",
+  description: "Validate a CAPTCHA challenge response against the aiueos WASM verifier and mark it as verified.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     challengeType: reqStr(),
-    wasmProvenance: reqStr(),
-    issuedAt: reqTs(),
+    difficulty: reqDbl(),
+    isVerified: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -380,14 +503,14 @@ export const actionVerifyCaptcha = defineCreateObjectAction({
 export const actionSubmitSodaiForm = defineCreateObjectAction({
   objectType: objSodaiSubmission,
   apiName: "submit-sodai-form",
-  displayName: "Submit Sōdai Form",
-  description: "Records a completed sodai form submission with field normalization and ward assignment.",
+  displayName: "Submit Sodai Form",
+  description: "Record a completed Sodai form submission with field normalization and validation digest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     formId: reqStr(),
-    submitterDid: reqStr(),
-    submittedAt: reqTs(),
+    fieldCount: reqInt(),
+    normalized: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,32 +523,13 @@ export const actionActivateGatewayRoute = defineCreateObjectAction({
   objectType: objAgentGatewayRoute,
   apiName: "activate-gateway-route",
   displayName: "Activate Gateway Route",
-  description: "Enables or disables an agent gateway route and triggers a health check against the MCP router.",
+  description: "Enable an agent gateway route for egress-allowed MCP message routing.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    routerUrl: reqStr(),
+    routeName: reqStr(),
     agentUrl: reqStr(),
-    isActive: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSignInIdentity = defineCreateObjectAction({
-  objectType: objAuthIdentity,
-  apiName: "sign-in-identity",
-  displayName: "Sign In Identity",
-  description: "Authenticates a user identity via the authn service and records the sign-in timestamp and locale preference.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    actorDid: reqStr(),
-    authnUrl: reqStr(),
-    signedInAt: reqTs(),
+    mcpRouterUrl: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

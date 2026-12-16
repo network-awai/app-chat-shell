@@ -17,16 +17,18 @@ import type {
 
 export namespace ChatMessage {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'content'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'language'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'role'
-    | 'sentAt'
-    | 'sessionId'
+    | 'sentTimestamp'
+    | 'tokenCount'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -35,6 +37,12 @@ export namespace ChatMessage {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +82,15 @@ export namespace ChatMessage {
     /**
      *   property status: active
      *
-     *   display name: 'Language'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly language: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +100,15 @@ export namespace ChatMessage {
     /**
      *   property status: active
      *
-     *   display name: 'SentAt'
+     *   display name: 'SentTimestamp'
      */
-    readonly sentAt: $PropType['timestamp'] | undefined;
+    readonly sentTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'TokenCount'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly tokenCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface ChatMessage extends $ObjectTypeDefinition {
     strictProps: ChatMessage.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ChatMessage';
-    description: 'An individual message (user or agent) within a chat session, routed through the MCP agent gateway.';
+    description: 'An individual message within a chat session, authored by either the user or the agent.';
     displayName: 'Chat Message';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface ChatMessage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       session: $ObjectMetadata.Link<ChatSession, false>;
@@ -158,6 +172,12 @@ export interface ChatMessage extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +217,15 @@ export interface ChatMessage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Language'
+       *   display name: 'OntologyVerificationState'
        */
-      language: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +235,15 @@ export interface ChatMessage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SentAt'
+       *   display name: 'SentTimestamp'
        */
-      sentAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      sentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'TokenCount'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      tokenCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
