@@ -2,9 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ChatMessage } from './ChatMessage.js';
-import type { CaptchaChallenge } from './CaptchaChallenge.js';
 import type { AuthIdentity } from './AuthIdentity.js';
-import type { AgentGatewayRoute } from './AgentGatewayRoute.js';
+import type { CaptchaChallenge } from './CaptchaChallenge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,8 +19,9 @@ import type {
 
 export namespace ChatSession {
   export type PropertyKeys =
-    | 'actorDid'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'createdTimestamp'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
@@ -29,7 +29,9 @@ export namespace ChatSession {
     | 'isActive'
     | 'messageCount'
     | 'modelId'
-    | 'startedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sessionTitle'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,22 +39,27 @@ export namespace ChatSession {
     readonly captchaChallenges: CaptchaChallenge.ObjectSet;
     readonly identity: $SingleLinkAccessor<AuthIdentity>;
     readonly messages: ChatMessage.ObjectSet;
-    readonly route: $SingleLinkAccessor<AgentGatewayRoute>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorDid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorDid: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedTimestamp'
+     */
+    readonly createdTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -98,9 +105,21 @@ export namespace ChatSession {
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionTitle'
+     */
+    readonly sessionTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +162,7 @@ export interface ChatSession extends $ObjectTypeDefinition {
     strictProps: ChatSession.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ChatSession';
-    description: 'A single conversational session between a user and the AI agent, tracked through the chat API route.';
+    description: 'A conversational session between a user identity and an AI agent, tracking lifecycle and model configuration.';
     displayName: 'Chat Session';
     icon: {
       type: 'blueprint';
@@ -152,16 +171,15 @@ export interface ChatSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       captchaChallenges: $ObjectMetadata.Link<CaptchaChallenge, true>;
       identity: $ObjectMetadata.Link<AuthIdentity, false>;
       messages: $ObjectMetadata.Link<ChatMessage, true>;
-      route: $ObjectMetadata.Link<AgentGatewayRoute, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,15 +188,21 @@ export interface ChatSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorDid'
+       *   display name: 'CanonicalTargetId'
        */
-      actorDid: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedTimestamp'
+       */
+      createdTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,9 +248,21 @@ export interface ChatSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionTitle'
+       */
+      sessionTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

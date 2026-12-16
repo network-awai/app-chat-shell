@@ -2,7 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ChatSession } from './ChatSession.js';
+import type { AgentGatewayRoute } from './AgentGatewayRoute.js';
 import type { SodaiSubmission } from './SodaiSubmission.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,20 +23,26 @@ export namespace AuthIdentity {
   export type PropertyKeys =
     | 'actorDid'
     | 'authnUrl'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'displayName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSignedIn'
-    | 'locale'
-    | 'signedInAt'
+    | 'lastAuthTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sessionActive'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly routes: AgentGatewayRoute.ObjectSet;
     readonly sessions: ChatSession.ObjectSet;
-    readonly submissions: SodaiSubmission.ObjectSet;
+    readonly sodaiSubmissions: SodaiSubmission.ObjectSet;
   }
 
   export interface Props {
@@ -52,9 +61,21 @@ export namespace AuthIdentity {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisplayName'
+     */
+    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +103,27 @@ export namespace AuthIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'IsSignedIn'
+     *   display name: 'LastAuthTimestamp'
      */
-    readonly isSignedIn: $PropType['boolean'] | undefined;
+    readonly lastAuthTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Locale'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly locale: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignedInAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly signedInAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionActive'
+     */
+    readonly sessionActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +166,8 @@ export interface AuthIdentity extends $ObjectTypeDefinition {
     strictProps: AuthIdentity.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AuthIdentity';
-    description: 'An authenticated identity record managed through the authn service with DID-based verification.';
-    displayName: 'Auth Identity';
+    description: 'A verified identity record representing a user or agent authenticated via the etzhayyim authn service.';
+    displayName: 'Authentication Identity';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +175,17 @@ export interface AuthIdentity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      routes: $ObjectMetadata.Link<AgentGatewayRoute, true>;
       sessions: $ObjectMetadata.Link<ChatSession, true>;
-      submissions: $ObjectMetadata.Link<SodaiSubmission, true>;
+      sodaiSubmissions: $ObjectMetadata.Link<SodaiSubmission, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -176,9 +206,21 @@ export interface AuthIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisplayName'
+       */
+      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +248,27 @@ export interface AuthIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSignedIn'
+       *   display name: 'LastAuthTimestamp'
        */
-      isSignedIn: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastAuthTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Locale'
+       *   display name: 'OntologyVerificationState'
        */
-      locale: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignedInAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      signedInAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionActive'
+       */
+      sessionActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

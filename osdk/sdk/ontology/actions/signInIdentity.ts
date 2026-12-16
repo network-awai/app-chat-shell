@@ -23,11 +23,23 @@ export namespace signInIdentity {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    displayName: {
+      displayName: 'DisplayName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,23 +65,29 @@ export namespace signInIdentity {
       nullable: false;
       type: 'string';
     };
-    isSignedIn: {
-      displayName: 'IsSignedIn';
+    lastAuthTimestamp: {
+      displayName: 'LastAuthTimestamp';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    locale: {
-      displayName: 'Locale';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    signedInAt: {
-      displayName: 'SignedInAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
+    };
+    sessionActive: {
+      displayName: 'SessionActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +104,18 @@ export namespace signInIdentity {
   };
 
   /**
-   * Authenticates a user identity via the authn service and records the sign-in timestamp and locale preference.
+   * Authenticate a user or agent via the etzhayyim authn service and create or update an identity record.
    */
   export interface Params {
     readonly actorDid: ActionParam.PrimitiveType<'string'>;
 
     readonly authnUrl: ActionParam.PrimitiveType<'string'>;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly displayName: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +125,13 @@ export namespace signInIdentity {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSignedIn?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastAuthTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly locale?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly signedInAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sessionActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace signInIdentity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Authenticates a user identity via the authn service and records the sign-in timestamp and locale preference.
+     * Authenticate a user or agent via the etzhayyim authn service and create or update an identity record.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: signInIdentity.Params,
@@ -132,7 +156,7 @@ export namespace signInIdentity {
 }
 
 /**
- * Authenticates a user identity via the authn service and records the sign-in timestamp and locale preference.
+ * Authenticate a user or agent via the etzhayyim authn service and create or update an identity record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -140,21 +164,24 @@ export namespace signInIdentity {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} actorDid
  * @param {ActionParam.PrimitiveType<"string">} authnUrl
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} displayName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSignedIn]
- * @param {ActionParam.PrimitiveType<"string">} [locale]
- * @param {ActionParam.PrimitiveType<"timestamp">} signedInAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastAuthTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [sessionActive]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface signInIdentity extends ActionDefinition<signInIdentity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'signInIdentity';
-    description: 'Authenticates a user identity via the authn service and records the sign-in timestamp and locale preference.';
+    description: 'Authenticate a user or agent via the etzhayyim authn service and create or update an identity record.';
     displayName: 'Sign In Identity';
     modifiedEntities: {
       AuthIdentity: {

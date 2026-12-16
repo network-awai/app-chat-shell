@@ -17,6 +17,7 @@ import type {
 
 export namespace SodaiSubmission {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -24,9 +25,10 @@ export namespace SodaiSubmission {
     | 'fieldCount'
     | 'formId'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'submittedAt'
-    | 'submitterDid'
+    | 'normalized'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'submittedTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -35,6 +37,12 @@ export namespace SodaiSubmission {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +88,27 @@ export namespace SodaiSubmission {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'Normalized'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly normalized: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmitterDid'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly submitterDid: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmittedTimestamp'
+     */
+    readonly submittedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +151,8 @@ export interface SodaiSubmission extends $ObjectTypeDefinition {
     strictProps: SodaiSubmission.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SodaiSubmission';
-    description: 'A sodai (sōdai) form submission record capturing structured data entry through the wizard workflow.';
-    displayName: 'Sōdai Submission';
+    description: 'A structured form submission (Sodai) captured through the chat shell wizard, with field-level validation and LLM-assisted normalization.';
+    displayName: 'Sodai Submission';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,10 +160,10 @@ export interface SodaiSubmission extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       identity: $ObjectMetadata.Link<AuthIdentity, false>;
@@ -158,6 +172,12 @@ export interface SodaiSubmission extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +223,27 @@ export interface SodaiSubmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'Normalized'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      normalized: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmitterDid'
+       *   display name: 'RepositoryAnchorId'
        */
-      submitterDid: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmittedTimestamp'
+       */
+      submittedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

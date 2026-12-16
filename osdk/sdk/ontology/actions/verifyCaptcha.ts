@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyCaptcha {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     challengeType: {
       displayName: 'ChallengeType';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace verifyCaptcha {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    difficulty: {
+      displayName: 'Difficulty';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,20 +59,26 @@ export namespace verifyCaptcha {
       nullable: false;
       type: 'string';
     };
-    isSolved: {
-      displayName: 'IsSolved';
+    issuedTimestamp: {
+      displayName: 'IssuedTimestamp';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    issuedAt: {
-      displayName: 'IssuedAt';
-      multiplicity: false;
-      nullable: false;
       type: 'timestamp';
     };
-    publicationId: {
-      displayName: 'PublicationId';
+    isVerified: {
+      displayName: 'IsVerified';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -77,21 +95,19 @@ export namespace verifyCaptcha {
       nullable: false;
       type: 'string';
     };
-    wasmProvenance: {
-      displayName: 'WasmProvenance';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Validates a solved captcha challenge against the WASM aiueos module and marks it as resolved.
+   * Validate a CAPTCHA challenge response against the aiueos WASM verifier and mark it as verified.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly challengeType: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly difficulty: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,23 +117,23 @@ export namespace verifyCaptcha {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSolved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly issuedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly issuedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly isVerified: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly publicationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly wasmProvenance: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Validates a solved captcha challenge against the WASM aiueos module and marks it as resolved.
+     * Validate a CAPTCHA challenge response against the aiueos WASM verifier and mark it as verified.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyCaptcha.Params,
@@ -132,30 +148,32 @@ export namespace verifyCaptcha {
 }
 
 /**
- * Validates a solved captcha challenge against the WASM aiueos module and marks it as resolved.
+ * Validate a CAPTCHA challenge response against the aiueos WASM verifier and mark it as verified.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} challengeType
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} difficulty
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSolved]
- * @param {ActionParam.PrimitiveType<"timestamp">} issuedAt
- * @param {ActionParam.PrimitiveType<"string">} [publicationId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [issuedTimestamp]
+ * @param {ActionParam.PrimitiveType<"boolean">} isVerified
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} wasmProvenance
  */
 export interface verifyCaptcha extends ActionDefinition<verifyCaptcha.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyCaptcha';
-    description: 'Validates a solved captcha challenge against the WASM aiueos module and marks it as resolved.';
-    displayName: 'Verify Captcha';
+    description: 'Validate a CAPTCHA challenge response against the aiueos WASM verifier and mark it as verified.';
+    displayName: 'Verify CAPTCHA';
     modifiedEntities: {
       CaptchaChallenge: {
         created: true;

@@ -11,16 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace createChatSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorDid: {
-      displayName: 'ActorDid';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    createdTimestamp: {
+      displayName: 'CreatedTimestamp';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -56,7 +62,7 @@ export namespace createChatSession {
     messageCount: {
       displayName: 'MessageCount';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
     modelId: {
@@ -65,11 +71,23 @@ export namespace createChatSession {
       nullable: false;
       type: 'string';
     };
-    startedAt: {
-      displayName: 'StartedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sessionTitle: {
+      displayName: 'SessionTitle';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,14 @@ export namespace createChatSession {
   };
 
   /**
-   * Initiates a new chat session for an authenticated identity, binding the actor DID and selecting the default model.
+   * Initialize a new chat session bound to an authenticated identity with a specified model.
    */
   export interface Params {
-    readonly actorDid: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly createdTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +123,15 @@ export namespace createChatSession {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly messageCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly messageCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly modelId: ActionParam.PrimitiveType<'string'>;
 
-    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sessionTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace createChatSession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates a new chat session for an authenticated identity, binding the actor DID and selecting the default model.
+     * Initialize a new chat session bound to an authenticated identity with a specified model.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createChatSession.Params,
@@ -132,29 +156,32 @@ export namespace createChatSession {
 }
 
 /**
- * Initiates a new chat session for an authenticated identity, binding the actor DID and selecting the default model.
+ * Initialize a new chat session bound to an authenticated identity with a specified model.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} actorDid
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [createdTimestamp]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"integer">} [messageCount]
+ * @param {ActionParam.PrimitiveType<"integer">} messageCount
  * @param {ActionParam.PrimitiveType<"string">} modelId
- * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sessionTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface createChatSession extends ActionDefinition<createChatSession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createChatSession';
-    description: 'Initiates a new chat session for an authenticated identity, binding the actor DID and selecting the default model.';
+    description: 'Initialize a new chat session bound to an authenticated identity with a specified model.';
     displayName: 'Create Chat Session';
     modifiedEntities: {
       ChatSession: {

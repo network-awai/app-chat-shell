@@ -16,6 +16,8 @@ export {
   CaptchaChallenge,
   ChatMessage,
   ChatSession,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   SodaiSubmission,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

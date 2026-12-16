@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-gateway-route": {
       "apiName": "activate-gateway-route",
-      "description": "Enables or disables an agent gateway route and triggers a health check against the MCP router.",
+      "description": "Enable an agent gateway route for egress-allowed MCP message routing.",
       "displayName": "Activate Gateway Route",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "activationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
         "agentUrl": {
           "dataType": {
             "type": "string"
@@ -18,6 +27,15 @@
           "description": "",
           "displayName": "AgentUrl",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -109,39 +127,39 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastHealthCheck": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastHealthCheck",
-          "required": false,
-          "typeClasses": []
-        },
-        "latencyMs": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "LatencyMs",
-          "required": false,
-          "typeClasses": []
-        },
-        "routerUrl": {
+        "mcpRouterUrl": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RouterUrl",
+          "displayName": "McpRouterUrl",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "routeName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RouteName",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +187,7 @@
     },
     "create-chat-session": {
       "apiName": "create-chat-session",
-      "description": "Initiates a new chat session for an authenticated identity, binding the actor DID and selecting the default model.",
+      "description": "Initialize a new chat session bound to an authenticated identity with a specified model.",
       "displayName": "Create Chat Session",
       "operations": [
         {
@@ -178,13 +196,13 @@
         }
       ],
       "parameters": {
-        "actorDid": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActorDid",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -194,6 +212,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "createdTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedTimestamp",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -291,7 +318,7 @@
           },
           "description": "",
           "displayName": "MessageCount",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "modelId": {
@@ -303,12 +330,30 @@
           "required": true,
           "typeClasses": []
         },
-        "startedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "StartedAt",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionTitle",
           "required": true,
           "typeClasses": []
         },
@@ -336,7 +381,7 @@
     },
     "sign-in-identity": {
       "apiName": "sign-in-identity",
-      "description": "Authenticates a user identity via the authn service and records the sign-in timestamp and locale preference.",
+      "description": "Authenticate a user or agent via the etzhayyim authn service and create or update an identity record.",
       "displayName": "Sign In Identity",
       "operations": [
         {
@@ -363,12 +408,30 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "displayName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisplayName",
           "required": true,
           "typeClasses": []
         },
@@ -452,31 +515,40 @@
             }
           }
         },
-        "isSignedIn": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsSignedIn",
-          "required": false,
-          "typeClasses": []
-        },
-        "locale": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Locale",
-          "required": false,
-          "typeClasses": []
-        },
-        "signedInAt": {
+        "lastAuthTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "SignedInAt",
-          "required": true,
+          "displayName": "LastAuthTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "SessionActive",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,8 +575,8 @@
     },
     "submit-sodai-form": {
       "apiName": "submit-sodai-form",
-      "description": "Records a completed sodai form submission with field normalization and ward assignment.",
-      "displayName": "Submit Sōdai Form",
+      "description": "Record a completed Sodai form submission with field normalization and validation digest.",
+      "displayName": "Submit Sodai Form",
       "operations": [
         {
           "objectTypeApiName": "SodaiSubmission",
@@ -512,6 +584,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -572,7 +653,7 @@
           },
           "description": "",
           "displayName": "FieldCount",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "formId": {
@@ -619,31 +700,40 @@
             }
           }
         },
-        "isApproved": {
+        "normalized": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsApproved",
-          "required": false,
-          "typeClasses": []
-        },
-        "submittedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SubmittedAt",
+          "displayName": "Normalized",
           "required": true,
           "typeClasses": []
         },
-        "submitterDid": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SubmitterDid",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmittedTimestamp",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,8 +760,8 @@
     },
     "verify-captcha": {
       "apiName": "verify-captcha",
-      "description": "Validates a solved captcha challenge against the WASM aiueos module and marks it as resolved.",
-      "displayName": "Verify Captcha",
+      "description": "Validate a CAPTCHA challenge response against the aiueos WASM verifier and mark it as verified.",
+      "displayName": "Verify CAPTCHA",
       "operations": [
         {
           "objectTypeApiName": "CaptchaChallenge",
@@ -679,6 +769,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "challengeType": {
           "dataType": {
             "type": "string"
@@ -694,6 +793,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "difficulty": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Difficulty",
           "required": true,
           "typeClasses": []
         },
@@ -777,30 +885,39 @@
             }
           }
         },
-        "isSolved": {
+        "isVerified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsSolved",
-          "required": false,
+          "displayName": "IsVerified",
+          "required": true,
           "typeClasses": []
         },
-        "issuedAt": {
+        "issuedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "IssuedAt",
-          "required": true,
+          "displayName": "IssuedTimestamp",
+          "required": false,
           "typeClasses": []
         },
-        "publicationId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublicationId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -821,15 +938,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "wasmProvenance": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WasmProvenance",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.verify-captcha",
@@ -838,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-chat-shell under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AgentGatewayRoute": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,11 +1057,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "routedSessions",
-          "cardinality": "MANY",
-          "displayName": "routedSessions",
-          "linkTypeRid": "ri.AgentGatewayRoute.route-agent-sessions.ChatSession",
-          "objectTypeApiName": "ChatSession",
+          "apiName": "identity",
+          "cardinality": "ONE",
+          "displayName": "identity",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AuthIdentity.identity-routes.AgentGatewayRoute",
+          "objectTypeApiName": "AuthIdentity",
           "status": "ACTIVE"
         }
       ],
@@ -969,7 +1070,7 @@
         "aliases": [],
         "apiName": "AgentGatewayRoute",
         "datasources": [],
-        "description": "A routing configuration that maps MCP message requests to downstream agent endpoints via the agent gateway.",
+        "description": "A routing configuration that maps agent identities to MCP gateway endpoints for chat and tool invocation.",
         "displayName": "Agent Gateway Route",
         "icon": {
           "color": "#2D72D2",
@@ -979,12 +1080,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivationTimestamp",
+            "rid": "ri.AgentGatewayRoute.activationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "agentUrl": {
             "dataType": {
               "type": "string"
             },
             "displayName": "AgentUrl",
             "rid": "ri.AgentGatewayRoute.agentUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AgentGatewayRoute.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1051,48 +1176,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.AgentGatewayRoute.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastHealthCheck": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastHealthCheck",
-            "rid": "ri.AgentGatewayRoute.lastHealthCheck",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "latencyMs": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "LatencyMs",
-            "rid": "ri.AgentGatewayRoute.latencyMs",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "routerUrl": {
+          "mcpRouterUrl": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RouterUrl",
-            "rid": "ri.AgentGatewayRoute.routerUrl",
+            "displayName": "McpRouterUrl",
+            "rid": "ri.AgentGatewayRoute.mcpRouterUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AgentGatewayRoute.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AgentGatewayRoute.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routeName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RouteName",
+            "rid": "ri.AgentGatewayRoute.routeName",
             "status": {
               "type": "active"
             },
@@ -1133,7 +1258,7 @@
     "AuthIdentity": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1150,11 +1275,37 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "submissions",
+          "apiName": "routes",
           "cardinality": "MANY",
-          "displayName": "submissions",
-          "linkTypeRid": "ri.AuthIdentity.identity-submissions.SodaiSubmission",
+          "displayName": "routes",
+          "linkTypeRid": "ri.AuthIdentity.identity-routes.AgentGatewayRoute",
+          "objectTypeApiName": "AgentGatewayRoute",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sodaiSubmissions",
+          "cardinality": "MANY",
+          "displayName": "sodaiSubmissions",
+          "linkTypeRid": "ri.AuthIdentity.identity-sodai-submissions.SodaiSubmission",
           "objectTypeApiName": "SodaiSubmission",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.etzhayyim-chat-shell-to-repository-anchor.AuthIdentity",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.etzhayyim-chat-shell-to-canonical-parent.AuthIdentity",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1162,8 +1313,8 @@
         "aliases": [],
         "apiName": "AuthIdentity",
         "datasources": [],
-        "description": "An authenticated identity record managed through the authn service with DID-based verification.",
-        "displayName": "Auth Identity",
+        "description": "A verified identity record representing a user or agent authenticated via the etzhayyim authn service.",
+        "displayName": "Authentication Identity",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1196,12 +1347,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AuthIdentity.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.AuthIdentity.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "displayName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisplayName",
+            "rid": "ri.AuthIdentity.displayName",
             "status": {
               "type": "active"
             },
@@ -1256,36 +1431,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSignedIn": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsSignedIn",
-            "rid": "ri.AuthIdentity.isSignedIn",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "locale": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Locale",
-            "rid": "ri.AuthIdentity.locale",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "signedInAt": {
+          "lastAuthTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "SignedInAt",
-            "rid": "ri.AuthIdentity.signedInAt",
+            "displayName": "LastAuthTimestamp",
+            "rid": "ri.AuthIdentity.lastAuthTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AuthIdentity.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AuthIdentity.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "SessionActive",
+            "rid": "ri.AuthIdentity.sessionActive",
             "status": {
               "type": "active"
             },
@@ -1326,7 +1513,7 @@
     "CaptchaChallenge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1339,7 +1526,7 @@
           "cardinality": "ONE",
           "displayName": "session",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ChatSession.session-captcha.CaptchaChallenge",
+          "linkTypeRid": "ri.ChatSession.session-captcha-challenges.CaptchaChallenge",
           "objectTypeApiName": "ChatSession",
           "status": "ACTIVE"
         }
@@ -1348,8 +1535,8 @@
         "aliases": [],
         "apiName": "CaptchaChallenge",
         "datasources": [],
-        "description": "A CAPTCHA verification challenge generated via the WASM-based aiueos captcha module for bot prevention.",
-        "displayName": "Captcha Challenge",
+        "description": "A CAPTCHA verification challenge issued by the aiueos chat-captcha WASM module for admission control.",
+        "displayName": "CAPTCHA Challenge",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1358,6 +1545,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CaptchaChallenge.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "challengeType": {
             "dataType": {
               "type": "string"
@@ -1376,6 +1575,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.CaptchaChallenge.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "difficulty": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Difficulty",
+            "rid": "ri.CaptchaChallenge.difficulty",
             "status": {
               "type": "active"
             },
@@ -1430,36 +1641,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSolved": {
+          "isVerified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsSolved",
-            "rid": "ri.CaptchaChallenge.isSolved",
+            "displayName": "IsVerified",
+            "rid": "ri.CaptchaChallenge.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issuedAt": {
+          "issuedTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "IssuedAt",
-            "rid": "ri.CaptchaChallenge.issuedAt",
+            "displayName": "IssuedTimestamp",
+            "rid": "ri.CaptchaChallenge.issuedTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicationId",
-            "rid": "ri.CaptchaChallenge.publicationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CaptchaChallenge.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CaptchaChallenge.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1489,18 +1712,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "wasmProvenance": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WasmProvenance",
-            "rid": "ri.CaptchaChallenge.wasmProvenance",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.CaptchaChallenge",
@@ -1512,7 +1723,7 @@
     "ChatMessage": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1534,7 +1745,7 @@
         "aliases": [],
         "apiName": "ChatMessage",
         "datasources": [],
-        "description": "An individual message (user or agent) within a chat session, routed through the MCP agent gateway.",
+        "description": "An individual message within a chat session, authored by either the user or the agent.",
         "displayName": "Chat Message",
         "icon": {
           "color": "#2D72D2",
@@ -1544,6 +1755,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ChatMessage.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "content": {
             "dataType": {
               "type": "string"
@@ -1616,12 +1839,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "language": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Language",
-            "rid": "ri.ChatMessage.language",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ChatMessage.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ChatMessage.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1640,24 +1875,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sentAt": {
+          "sentTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "SentAt",
-            "rid": "ri.ChatMessage.sentAt",
+            "displayName": "SentTimestamp",
+            "rid": "ri.ChatMessage.sentTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionId": {
+          "tokenCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "SessionId",
-            "rid": "ri.ChatMessage.sessionId",
+            "displayName": "TokenCount",
+            "rid": "ri.ChatMessage.tokenCount",
             "status": {
               "type": "active"
             },
@@ -1698,7 +1933,7 @@
     "ChatSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1715,14 +1950,6 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "captchaChallenges",
-          "cardinality": "MANY",
-          "displayName": "captchaChallenges",
-          "linkTypeRid": "ri.ChatSession.session-captcha.CaptchaChallenge",
-          "objectTypeApiName": "CaptchaChallenge",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "identity",
           "cardinality": "ONE",
           "displayName": "identity",
@@ -1732,12 +1959,11 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "route",
-          "cardinality": "ONE",
-          "displayName": "route",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AgentGatewayRoute.route-agent-sessions.ChatSession",
-          "objectTypeApiName": "AgentGatewayRoute",
+          "apiName": "captchaChallenges",
+          "cardinality": "MANY",
+          "displayName": "captchaChallenges",
+          "linkTypeRid": "ri.ChatSession.session-captcha-challenges.CaptchaChallenge",
+          "objectTypeApiName": "CaptchaChallenge",
           "status": "ACTIVE"
         }
       ],
@@ -1745,7 +1971,7 @@
         "aliases": [],
         "apiName": "ChatSession",
         "datasources": [],
-        "description": "A single conversational session between a user and the AI agent, tracked through the chat API route.",
+        "description": "A conversational session between a user identity and an AI agent, tracking lifecycle and model configuration.",
         "displayName": "Chat Session",
         "icon": {
           "color": "#2D72D2",
@@ -1755,12 +1981,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "actorDid": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorDid",
-            "rid": "ri.ChatSession.actorDid",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ChatSession.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1773,6 +1999,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.ChatSession.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedTimestamp",
+            "rid": "ri.ChatSession.createdTimestamp",
             "status": {
               "type": "active"
             },
@@ -1863,12 +2101,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.ChatSession.startedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ChatSession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ChatSession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionTitle",
+            "rid": "ri.ChatSession.sessionTitle",
             "status": {
               "type": "active"
             },
@@ -1909,7 +2171,7 @@
     "SodaiSubmission": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1922,7 +2184,7 @@
           "cardinality": "ONE",
           "displayName": "identity",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AuthIdentity.identity-submissions.SodaiSubmission",
+          "linkTypeRid": "ri.AuthIdentity.identity-sodai-submissions.SodaiSubmission",
           "objectTypeApiName": "AuthIdentity",
           "status": "ACTIVE"
         }
@@ -1931,8 +2193,8 @@
         "aliases": [],
         "apiName": "SodaiSubmission",
         "datasources": [],
-        "description": "A sodai (sōdai) form submission record capturing structured data entry through the wizard workflow.",
-        "displayName": "Sōdai Submission",
+        "description": "A structured form submission (Sodai) captured through the chat shell wizard, with field-level validation and LLM-assisted normalization.",
+        "displayName": "Sodai Submission",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1941,6 +2203,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SodaiSubmission.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2025,36 +2299,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "normalized": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.SodaiSubmission.isApproved",
+            "displayName": "Normalized",
+            "rid": "ri.SodaiSubmission.normalized",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "submittedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "SubmittedAt",
-            "rid": "ri.SodaiSubmission.submittedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "submitterDid": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubmitterDid",
-            "rid": "ri.SodaiSubmission.submitterDid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SodaiSubmission.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SodaiSubmission.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubmittedTimestamp",
+            "rid": "ri.SodaiSubmission.submittedTimestamp",
             "status": {
               "type": "active"
             },
@@ -2091,54 +2377,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "etzhayyimChatShellGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "etzhayyimChatShellGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.etzhayyim-chat-shell-to-repository-anchor.AuthIdentity",
+          "objectTypeApiName": "AuthIdentity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "etzhayyimChatShellDomainItems",
+          "cardinality": "MANY",
+          "displayName": "etzhayyimChatShellDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.etzhayyim-chat-shell-to-canonical-parent.AuthIdentity",
+          "objectTypeApiName": "AuthIdentity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppChatShell",
-    "description": "Ontology for a multilingual AI chat shell with agent gateway routing, captcha verification, and sodai (sōdai) submission workflows built on Cloudflare Workers and SvelteKit.",
+    "description": "Governed ontology for the etzhayyim chat shell covering identity, agent routing, chat sessions, CAPTCHA verification, and Sodai form submissions.",
     "displayName": "Etzhayyim Chat Shell Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-chat-shell-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

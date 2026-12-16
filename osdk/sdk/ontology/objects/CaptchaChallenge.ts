@@ -17,24 +17,32 @@ import type {
 
 export namespace CaptchaChallenge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'challengeType'
     | 'createdAt'
+    | 'difficulty'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSolved'
-    | 'issuedAt'
-    | 'publicationId'
+    | 'issuedTimestamp'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'wasmProvenance';
+    | 'validationDigest';
 
   export interface Links {
     readonly session: $SingleLinkAccessor<ChatSession>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,6 +55,12 @@ export namespace CaptchaChallenge {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Difficulty'
+     */
+    readonly difficulty: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +88,27 @@ export namespace CaptchaChallenge {
     /**
      *   property status: active
      *
-     *   display name: 'IsSolved'
+     *   display name: 'IssuedTimestamp'
      */
-    readonly isSolved: $PropType['boolean'] | undefined;
+    readonly issuedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'IsVerified'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publicationId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +121,6 @@ export namespace CaptchaChallenge {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WasmProvenance'
-     */
-    readonly wasmProvenance: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,8 +151,8 @@ export interface CaptchaChallenge extends $ObjectTypeDefinition {
     strictProps: CaptchaChallenge.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CaptchaChallenge';
-    description: 'A CAPTCHA verification challenge generated via the WASM-based aiueos captcha module for bot prevention.';
-    displayName: 'Captcha Challenge';
+    description: 'A CAPTCHA verification challenge issued by the aiueos chat-captcha WASM module for admission control.';
+    displayName: 'CAPTCHA Challenge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,10 +160,10 @@ export interface CaptchaChallenge extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       session: $ObjectMetadata.Link<ChatSession, false>;
@@ -158,6 +172,12 @@ export interface CaptchaChallenge extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,6 +190,12 @@ export interface CaptchaChallenge extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Difficulty'
+       */
+      difficulty: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +223,27 @@ export interface CaptchaChallenge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSolved'
+       *   display name: 'IssuedTimestamp'
        */
-      isSolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      issuedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'IsVerified'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationId'
+       *   display name: 'OntologyVerificationState'
        */
-      publicationId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +256,6 @@ export interface CaptchaChallenge extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WasmProvenance'
-       */
-      wasmProvenance: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.CaptchaChallenge';
     status: 'ACTIVE';
