@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Message } from './Message.js';
-import type { Member } from './Member.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,14 +16,33 @@ import type {
 } from '@osdk/client';
 
 export namespace Mention {
-  export type PropertyKeys = 'createdAt' | 'mentionedMemberId' | 'mentionId' | 'mentionKind' | 'messageId';
+  export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'handle'
+    | 'isResolved'
+    | 'mentionId'
+    | 'mentionKind'
+    | 'messageId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly mentionedMember: $SingleLinkAccessor<Member>;
     readonly message: $SingleLinkAccessor<Message>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -34,9 +52,33 @@ export namespace Mention {
     /**
      *   property status: active
      *
-     *   display name: 'MentionedMemberId'
+     *   display name: 'EgressPermitted'
      */
-    readonly mentionedMemberId: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Handle'
+     */
+    readonly handle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsResolved'
+     */
+    readonly isResolved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -55,6 +97,30 @@ export namespace Mention {
      *   display name: 'MessageId'
      */
     readonly messageId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -85,7 +151,7 @@ export interface Mention extends $ObjectTypeDefinition {
     strictProps: Mention.StrictProps;
     requiredProps: 'mentionId';
     apiName: 'Mention';
-    description: 'An @mention in a message: one member, or @all members of the space.';
+    description: 'An @-mention reference within a message pointing to a member or all members.';
     displayName: 'Mention';
     icon: {
       type: 'blueprint';
@@ -93,10 +159,13 @@ export interface Mention extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      mentionedMember: $ObjectMetadata.Link<Member, false>;
       message: $ObjectMetadata.Link<Message, false>;
     };
     pluralDisplayName: '';
@@ -106,15 +175,45 @@ export interface Mention extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MentionedMemberId'
+       *   display name: 'EgressPermitted'
        */
-      mentionedMemberId: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Handle'
+       */
+      handle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsResolved'
+       */
+      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -133,6 +232,30 @@ export interface Mention extends $ObjectTypeDefinition {
        *   display name: 'MessageId'
        */
       messageId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.Mention';
     status: 'ACTIVE';

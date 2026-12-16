@@ -3,9 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Space } from './Space.js';
 import type { Thread } from './Thread.js';
-import type { Member } from './Member.js';
-import type { Reaction } from './Reaction.js';
 import type { Mention } from './Mention.js';
+import type { Reaction } from './Reaction.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,26 +20,44 @@ import type {
 
 export namespace Message {
   export type PropertyKeys =
+    | 'bodyText'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'isEdited'
+    | 'isRevoked'
     | 'messageId'
-    | 'revokedAt'
-    | 'role'
-    | 'senderMemberId'
+    | 'messageRole'
+    | 'messageState'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sentAt'
     | 'spaceId'
-    | 'state'
-    | 'text'
-    | 'threadId'
-    | 'updatedAt';
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
     readonly mentions: Mention.ObjectSet;
     readonly reactions: Reaction.ObjectSet;
-    readonly sender: $SingleLinkAccessor<Member>;
     readonly space: $SingleLinkAccessor<Space>;
-    readonly thread: $SingleLinkAccessor<Thread>;
+    readonly threads: Thread.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BodyText'
+     */
+    readonly bodyText: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,27 +67,69 @@ export namespace Message {
     /**
      *   property status: active
      *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsEdited'
+     */
+    readonly isEdited: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsRevoked'
+     */
+    readonly isRevoked: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'MessageId'
      */
     readonly messageId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RevokedAt'
+     *   display name: 'MessageRole'
      */
-    readonly revokedAt: $PropType['timestamp'] | undefined;
+    readonly messageRole: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Role'
+     *   display name: 'MessageState'
      */
-    readonly role: $PropType['string'] | undefined;
+    readonly messageState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SenderMemberId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly senderMemberId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SentAt'
+     */
+    readonly sentAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,27 +139,15 @@ export namespace Message {
     /**
      *   property status: active
      *
-     *   display name: 'State'
-     */
-    readonly state: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Text'
-     */
-    readonly text: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ThreadId'
-     */
-    readonly threadId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -131,7 +178,7 @@ export interface Message extends $ObjectTypeDefinition {
     strictProps: Message.StrictProps;
     requiredProps: 'messageId';
     apiName: 'Message';
-    description: 'A message in a space (optionally in a thread). Agent turns of an agent chat (formerly ChatMessage) have role `agent`.';
+    description: 'A single message posted in a space, authored by a user, agent, or system.';
     displayName: 'Message';
     icon: {
       type: 'blueprint';
@@ -139,19 +186,34 @@ export interface Message extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
       mentions: $ObjectMetadata.Link<Mention, true>;
       reactions: $ObjectMetadata.Link<Reaction, true>;
-      sender: $ObjectMetadata.Link<Member, false>;
       space: $ObjectMetadata.Link<Space, false>;
-      thread: $ObjectMetadata.Link<Thread, false>;
+      threads: $ObjectMetadata.Link<Thread, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'messageId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BodyText'
+       */
+      bodyText: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -161,27 +223,69 @@ export interface Message extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsEdited'
+       */
+      isEdited: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsRevoked'
+       */
+      isRevoked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'MessageId'
        */
       messageId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevokedAt'
+       *   display name: 'MessageRole'
        */
-      revokedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      messageRole: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Role'
+       *   display name: 'MessageState'
        */
-      role: $PropertyDef<'string', 'nullable', 'single'>;
+      messageState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SenderMemberId'
+       *   display name: 'OntologyVerificationState'
        */
-      senderMemberId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SentAt'
+       */
+      sentAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +295,15 @@ export interface Message extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'State'
-       */
-      state: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Text'
-       */
-      text: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ThreadId'
-       */
-      threadId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.Message';
     status: 'ACTIVE';

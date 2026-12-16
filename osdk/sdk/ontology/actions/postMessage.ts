@@ -11,11 +11,53 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace postMessage {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    bodyText: {
+      displayName: 'BodyText';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    isEdited: {
+      displayName: 'IsEdited';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    isRevoked: {
+      displayName: 'IsRevoked';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     messageId: {
       displayName: 'MessageId';
@@ -23,61 +65,99 @@ export namespace postMessage {
       nullable: false;
       type: 'string';
     };
-    role: {
-      displayName: 'Role';
+    messageRole: {
+      displayName: 'MessageRole';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    senderMemberId: {
-      displayName: 'SenderMemberId';
+    messageState: {
+      displayName: 'MessageState';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sentAt: {
+      displayName: 'SentAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     spaceId: {
       displayName: 'SpaceId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    text: {
-      displayName: 'Text';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    threadId: {
-      displayName: 'ThreadId';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
       nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
   };
 
   /**
-   * yoro.message.post: a joined member posts in an active space (agents only into spaces without outside members).
+   * Posts a new message in a space authored by the acting member, with optional mentions and thread attachment.
    */
   export interface Params {
+    readonly bodyText: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly isEdited?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly isRevoked?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly messageId: ActionParam.PrimitiveType<'string'>;
 
-    readonly role: ActionParam.PrimitiveType<'string'>;
+    readonly messageRole: ActionParam.PrimitiveType<'string'>;
 
-    readonly senderMemberId: ActionParam.PrimitiveType<'string'>;
+    readonly messageState: ActionParam.PrimitiveType<'string'>;
 
-    readonly spaceId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly text: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly threadId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly sentAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly spaceId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * yoro.message.post: a joined member posts in an active space (agents only into spaces without outside members).
+     * Posts a new message in a space authored by the acting member, with optional mentions and thread attachment.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: postMessage.Params,
@@ -92,25 +172,35 @@ export namespace postMessage {
 }
 
 /**
- * yoro.message.post: a joined member posts in an active space (agents only into spaces without outside members).
+ * Posts a new message in a space authored by the acting member, with optional mentions and thread attachment.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} bodyText
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isEdited]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRevoked]
  * @param {ActionParam.PrimitiveType<"string">} messageId
- * @param {ActionParam.PrimitiveType<"string">} role
- * @param {ActionParam.PrimitiveType<"string">} senderMemberId
- * @param {ActionParam.PrimitiveType<"string">} spaceId
- * @param {ActionParam.PrimitiveType<"string">} text
- * @param {ActionParam.PrimitiveType<"string">} [threadId]
+ * @param {ActionParam.PrimitiveType<"string">} messageRole
+ * @param {ActionParam.PrimitiveType<"string">} messageState
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [sentAt]
+ * @param {ActionParam.PrimitiveType<"string">} [spaceId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface postMessage extends ActionDefinition<postMessage.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'postMessage';
-    description: 'yoro.message.post: a joined member posts in an active space (agents only into spaces without outside members).';
-    displayName: 'Send';
+    description: 'Posts a new message in a space authored by the acting member, with optional mentions and thread attachment.';
+    displayName: 'Post Message';
     modifiedEntities: {
       Message: {
         created: true;

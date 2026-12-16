@@ -1,47 +1,18 @@
-# network-awai/app-yoro — Palantir OSDK ontology
+<!-- Auto-generated from osdk/ontology.mts + osdk/ontology.oac.kotoba. Do not hand-edit. -->
+# network-awai/app-yoro — Palantir OSDK & Kotoba OaC
 
-`osdk/ontology.mts` is the user ontology of Yoro, measured against Google Chat. It only
-describes chat data; `ontology.json`, `sdk/` and the Kotoba companion `ontology.oac.kotoba`
-are generated from it (`pnpm run generate-sdk`).
+- **Ontology RID**: `ri.ontology.main.ontology.network-awai-app-yoro-v1`
+- **Display Name**: Yoro Chat Ontology
+- **Verification State**: `hypothesis`
+- **Canonical Interface**: `gov.DomainGovernedArtifact` (zero local interface duplication)
+- **Canonical Parent Target**: `oac.SekaiShushuDomain`
+- **Cross-Ontology Links (2)**: `yoroChatOntologyToRepositoryAnchor` -> `gov.RepositoryAnchor`, `yoroChatOntologyToCanonicalParent` -> `oac.SekaiShushuDomain`
+- **Indexed Markdown Artifacts**: 10 (`osdk/docs-manifest.oac.kotoba`)
 
-| Object type | What it is |
-|---|---|
-| `Space` | A conversation: a named space, a group chat, a direct message (two members) or an agent chat. |
-| `Member` | A renrakusaki `Person` or an agent in a space: role, invited / joined / left, read position, notification level. |
-| `Thread` | A reply thread started from a top-level message of a threaded space. |
-| `Message` | A message in a space or thread. Agent turns have role `agent`. Sent / edited / revoked. |
-| `Reaction` | One emoji by one member on one message. |
-| `Mention` | An @mention of one member, or @all. |
-
-## What was merged or moved
-
-- `ChatSession` is now a `Space` of type `agent-chat` (with `agentModelId`), and
-  `ChatMessage` is a `Message` with role `user` or `agent`.
-- From app-itonami-messenger (Bot item 1204): a `MessengerSession` is a `direct-message`
-  `Space` with two `Member`s, a `PrivateMessage` is a `Message` (its thread is a `Thread`),
-  and `revoke-private-message` is `revoke-message`: the text is cleared and it cannot be
-  undone. The delivery records (`PasskeySeal`, `BrowserDeliveryHost`,
-  `OtehonDeliveryHost`, `SnapshotHost`) belong to the `todoke` delivery layer, not to
-  this ontology.
-- `AuthIdentity`, `AgentGatewayRoute`, `CaptchaChallenge` and `SodaiSubmission` are
-  infrastructure records. They live in `osdk/repo-meta/ontology.mts` (namespace
-  `network.awai.etzhayyimchatshell.repo-meta`) with the governance-core anchors.
-
-## Rules, Functions and consent
-
-Every action has validation rules in `osdk/domain-rules.mts` (fail-closed, one error code
-per reason). The Functions (`unreadSpaces`, `threadMessages`, `mentionsOfMe`,
-`spaceMembers`, `searchMessages`) are in `osdk/functions.mts`.
-
-Adding someone outside the owned organization is external transmission and passes the
-KOTOBA-164 consent gate in `osdk/consent.mts`. Agents never post into a space with outside
-members. `Person` is referenced by api name and primary key (`personId`), never copied.
-Fixtures are synthetic and PII-free.
-
-```sh
-pnpm --dir osdk install
-pnpm --dir osdk run generate-sdk   # after editing ontology.mts or repo-meta/ontology.mts
-pnpm --dir osdk run check          # drift checks, typecheck, action and Function tests
-```
-
-The same checks run on the Awai CI (`awai-vm/osdk-check`, gad sandbox).
+## Local ObjectTypes (6)
+- `Space` (PK: `spaceId`) — A chat space that can be a regular space, group chat, direct message, or agent-chat conversation.
+- `Member` (PK: `memberId`) — A participant in a space, either a human user or an agent.
+- `Message` (PK: `messageId`) — A single message posted in a space, authored by a user, agent, or system.
+- `Thread` (PK: `threadId`) — A reply thread attached to a message within a space.
+- `Mention` (PK: `mentionId`) — An @-mention reference within a message pointing to a member or all members.
+- `Reaction` (PK: `reactionId`) — An emoji or symbol reaction added by a member to a message.

@@ -1,349 +1,9 @@
 {
   "actionTypes": {
-    "add-member": {
-      "apiName": "add-member",
-      "description": "yoro.member.add: invite a Person (renrakusaki) or add an agent. Inviting outside the owned org is external transmission and passes the KOTOBA-164 consent gate.",
-      "displayName": "Add people / agent",
-      "operations": [
-        {
-          "objectTypeApiName": "Member",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "actorKind": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ActorKind",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "human",
-                    "value": "human"
-                  },
-                  {
-                    "displayName": "agent",
-                    "value": "agent"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "agentHandle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AgentHandle",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "regex": "^[a-z0-9][a-z0-9-]{2,62}[a-z0-9]$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "audience": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Audience",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "owned-org",
-                    "value": "owned-org"
-                  },
-                  {
-                    "displayName": "external-link",
-                    "value": "external-link"
-                  },
-                  {
-                    "displayName": "external-send",
-                    "value": "external-send"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "consentExpiresAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ConsentExpiresAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "consentRecordDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ConsentRecordDigest",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "regex": "^[0-9a-f]{64}$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "invitedByHandle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InvitedByHandle",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "regex": "^[a-z0-9][a-z0-9-]{2,62}[a-z0-9]$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "memberId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MemberId",
-          "required": true,
-          "typeClasses": []
-        },
-        "memberKind": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MemberKind",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "human",
-                    "value": "human"
-                  },
-                  {
-                    "displayName": "agent",
-                    "value": "agent"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "ownerConfirmed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "OwnerConfirmed",
-          "required": true,
-          "typeClasses": []
-        },
-        "personId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PersonId",
-          "required": false,
-          "typeClasses": []
-        },
-        "role": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Role",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "manager",
-                    "value": "manager"
-                  },
-                  {
-                    "displayName": "member",
-                    "value": "member"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "spaceId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SpaceId",
-          "required": true,
-          "typeClasses": []
-        },
-        "state": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "State",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "invited",
-                    "value": "invited"
-                  },
-                  {
-                    "displayName": "joined",
-                    "value": "joined"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        }
-      },
-      "rid": "ri.action.add-member",
-      "status": "ACTIVE"
-    },
-    "add-mention": {
-      "apiName": "add-mention",
-      "description": "yoro.mention.add: record an @mention of a member, or @all, in a message.",
-      "displayName": "@mention",
-      "operations": [
-        {
-          "objectTypeApiName": "Mention",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "mentionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MentionId",
-          "required": true,
-          "typeClasses": []
-        },
-        "mentionKind": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MentionKind",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "member",
-                    "value": "member"
-                  },
-                  {
-                    "displayName": "all",
-                    "value": "all"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "mentionedMemberId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MentionedMemberId",
-          "required": false,
-          "typeClasses": []
-        },
-        "messageId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MessageId",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.add-mention",
-      "status": "ACTIVE"
-    },
     "add-reaction": {
       "apiName": "add-reaction",
-      "description": "yoro.reaction.add: a joined member reacts with an emoji (once per emoji).",
-      "displayName": "React",
+      "description": "Adds an emoji reaction to a message by a member.",
+      "displayName": "Add Reaction",
       "operations": [
         {
           "objectTypeApiName": "Reaction",
@@ -351,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -360,32 +29,85 @@
           "required": true,
           "typeClasses": []
         },
-        "emoji": {
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "emojiSymbol": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Emoji",
+          "displayName": "EmojiSymbol",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
           "required": true,
           "typeClasses": [],
           "validation": {
             "defaultValidation": {
               "allowedValues": {
-                "gte": 1,
-                "lte": 32,
-                "type": "text"
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
               }
             }
           }
         },
-        "memberId": {
+        "governanceStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MemberId",
+          "displayName": "GovernanceStatus",
           "required": true,
-          "typeClasses": []
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
         },
         "messageId": {
           "dataType": {
@@ -393,6 +115,33 @@
           },
           "description": "",
           "displayName": "MessageId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reactedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReactedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "reactionCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ReactionCount",
           "required": true,
           "typeClasses": []
         },
@@ -404,68 +153,15 @@
           "displayName": "ReactionId",
           "required": true,
           "typeClasses": []
-        }
-      },
-      "rid": "ri.action.add-reaction",
-      "status": "ACTIVE"
-    },
-    "archive-space": {
-      "apiName": "archive-space",
-      "description": "yoro.space.archive: archive a space (read-only) or bring it back.",
-      "displayName": "Archive / unarchive",
-      "operations": [
-        {
-          "objectTypeApiName": "Space",
-          "type": "modifyObject"
-        }
-      ],
-      "parameters": {
-        "archivedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ArchivedAt",
-          "required": false,
-          "typeClasses": []
         },
-        "objectToModifyParameter": {
-          "dataType": {
-            "objectApiName": "Space",
-            "objectTypeApiName": "Space",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Modify object",
-          "required": true,
-          "typeClasses": []
-        },
-        "state": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "State",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "active",
-                    "value": "active"
-                  },
-                  {
-                    "displayName": "archived",
-                    "value": "archived"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
         },
         "updatedAt": {
           "dataType": {
@@ -473,17 +169,26 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.archive-space",
+      "rid": "ri.action.add-reaction",
       "status": "ACTIVE"
     },
-    "create-space": {
-      "apiName": "create-space",
-      "description": "yoro.space.create: create a space, group chat, direct message or agent chat.",
-      "displayName": "New space / chat",
+    "archive-space": {
+      "apiName": "archive-space",
+      "description": "Archives a space, preventing further messages and marking all members as left.",
+      "displayName": "Archive Space",
       "operations": [
         {
           "objectTypeApiName": "Space",
@@ -491,12 +196,12 @@
         }
       ],
       "parameters": {
-        "agentModelId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AgentModelId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -509,65 +214,120 @@
           "required": true,
           "typeClasses": []
         },
-        "createdByHandle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CreatedByHandle",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "regex": "^[a-z0-9][a-z0-9-]{2,62}[a-z0-9]$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "description": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Description",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 150,
-                "type": "text"
-              }
-            }
-          }
-        },
         "displayName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "DisplayName",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 128,
-                "type": "text"
-              }
-            }
-          }
+          "required": true,
+          "typeClasses": []
         },
-        "externalMembersAllowed": {
+        "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "ExternalMembersAllowed",
+          "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isArchived": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsArchived",
+          "required": false,
+          "typeClasses": []
+        },
+        "modelId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ModelId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "spaceId": {
@@ -579,6 +339,15 @@
           "required": true,
           "typeClasses": []
         },
+        "spaceState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SpaceState",
+          "required": true,
+          "typeClasses": []
+        },
         "spaceType": {
           "dataType": {
             "type": "string"
@@ -586,308 +355,50 @@
           "description": "",
           "displayName": "SpaceType",
           "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "space",
-                    "value": "space"
-                  },
-                  {
-                    "displayName": "group-chat",
-                    "value": "group-chat"
-                  },
-                  {
-                    "displayName": "direct-message",
-                    "value": "direct-message"
-                  },
-                  {
-                    "displayName": "agent-chat",
-                    "value": "agent-chat"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
+          "typeClasses": []
         },
-        "threaded": {
+        "updatedAt": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "Threaded",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.create-space",
+      "rid": "ri.action.archive-space",
       "status": "ACTIVE"
     },
-    "delete-member": {
-      "apiName": "delete-member",
-      "description": "yoro.member.delete: delete the record of a member who left.",
-      "displayName": "Forget member",
-      "operations": [
-        {
-          "objectTypeApiName": "Member",
-          "type": "deleteObject"
-        }
-      ],
-      "parameters": {
-        "objectToDeleteParameter": {
-          "dataType": {
-            "objectApiName": "Member",
-            "objectTypeApiName": "Member",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Delete object",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.delete-member",
-      "status": "ACTIVE"
-    },
-    "delete-message": {
-      "apiName": "delete-message",
-      "description": "yoro.message.delete: delete a message without reactions, mentions or a thread left.",
-      "displayName": "Delete",
-      "operations": [
-        {
-          "objectTypeApiName": "Message",
-          "type": "deleteObject"
-        }
-      ],
-      "parameters": {
-        "objectToDeleteParameter": {
-          "dataType": {
-            "objectApiName": "Message",
-            "objectTypeApiName": "Message",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Delete object",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.delete-message",
-      "status": "ACTIVE"
-    },
-    "delete-space": {
-      "apiName": "delete-space",
-      "description": "yoro.space.delete: delete an archived space with no members, threads or messages left.",
-      "displayName": "Delete space",
+    "create-space": {
+      "apiName": "create-space",
+      "description": "Creates a new space of the specified type with an initial display name and optional model binding for agent-chat spaces.",
+      "displayName": "Create Space",
       "operations": [
         {
           "objectTypeApiName": "Space",
-          "type": "deleteObject"
-        }
-      ],
-      "parameters": {
-        "objectToDeleteParameter": {
-          "dataType": {
-            "objectApiName": "Space",
-            "objectTypeApiName": "Space",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Delete object",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.delete-space",
-      "status": "ACTIVE"
-    },
-    "delete-thread": {
-      "apiName": "delete-thread",
-      "description": "yoro.thread.delete: delete a thread with no replies left.",
-      "displayName": "Delete thread",
-      "operations": [
-        {
-          "objectTypeApiName": "Thread",
-          "type": "deleteObject"
-        }
-      ],
-      "parameters": {
-        "objectToDeleteParameter": {
-          "dataType": {
-            "objectApiName": "Thread",
-            "objectTypeApiName": "Thread",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Delete object",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.delete-thread",
-      "status": "ACTIVE"
-    },
-    "edit-message": {
-      "apiName": "edit-message",
-      "description": "yoro.message.edit: the sender edits the text.",
-      "displayName": "Edit",
-      "operations": [
-        {
-          "objectTypeApiName": "Message",
-          "type": "modifyObject"
-        }
-      ],
-      "parameters": {
-        "objectToModifyParameter": {
-          "dataType": {
-            "objectApiName": "Message",
-            "objectTypeApiName": "Message",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Modify object",
-          "required": true,
-          "typeClasses": []
-        },
-        "text": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Text",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "gte": 1,
-                "lte": 4096,
-                "type": "text"
-              }
-            }
-          }
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.edit-message",
-      "status": "ACTIVE"
-    },
-    "leave-space": {
-      "apiName": "leave-space",
-      "description": "yoro.member.leave: a member leaves (or is removed from) a space.",
-      "displayName": "Leave / remove",
-      "operations": [
-        {
-          "objectTypeApiName": "Member",
-          "type": "modifyObject"
-        }
-      ],
-      "parameters": {
-        "objectToModifyParameter": {
-          "dataType": {
-            "objectApiName": "Member",
-            "objectTypeApiName": "Member",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Modify object",
-          "required": true,
-          "typeClasses": []
-        },
-        "state": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "State",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "left",
-                    "value": "left"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.leave-space",
-      "status": "ACTIVE"
-    },
-    "mark-space-read": {
-      "apiName": "mark-space-read",
-      "description": "yoro.member.read: move a member's read position forward.",
-      "displayName": "Mark as read",
-      "operations": [
-        {
-          "objectTypeApiName": "Member",
-          "type": "modifyObject"
-        }
-      ],
-      "parameters": {
-        "lastReadAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastReadAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "objectToModifyParameter": {
-          "dataType": {
-            "objectApiName": "Member",
-            "objectTypeApiName": "Member",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Modify object",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.mark-space-read",
-      "status": "ACTIVE"
-    },
-    "post-message": {
-      "apiName": "post-message",
-      "description": "yoro.message.post: a joined member posts in an active space (agents only into spaces without outside members).",
-      "displayName": "Send",
-      "operations": [
-        {
-          "objectTypeApiName": "Message",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -895,6 +406,298 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "displayName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisplayName",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isArchived": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsArchived",
+          "required": false,
+          "typeClasses": []
+        },
+        "modelId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ModelId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "spaceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SpaceId",
+          "required": true,
+          "typeClasses": []
+        },
+        "spaceState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SpaceState",
+          "required": true,
+          "typeClasses": []
+        },
+        "spaceType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SpaceType",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.create-space",
+      "status": "ACTIVE"
+    },
+    "edit-message": {
+      "apiName": "edit-message",
+      "description": "Modifies the body text of an existing message and marks it as edited.",
+      "displayName": "Edit Message",
+      "operations": [
+        {
+          "objectTypeApiName": "Message",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "bodyText": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BodyText",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isEdited": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsEdited",
+          "required": false,
+          "typeClasses": []
+        },
+        "isRevoked": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsRevoked",
+          "required": false,
           "typeClasses": []
         },
         "messageId": {
@@ -906,44 +709,49 @@
           "required": true,
           "typeClasses": []
         },
-        "role": {
+        "messageRole": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Role",
+          "displayName": "MessageRole",
           "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "user",
-                    "value": "user"
-                  },
-                  {
-                    "displayName": "agent",
-                    "value": "agent"
-                  },
-                  {
-                    "displayName": "system",
-                    "value": "system"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
+          "typeClasses": []
         },
-        "senderMemberId": {
+        "messageState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SenderMemberId",
+          "displayName": "MessageState",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sentAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SentAt",
+          "required": false,
           "typeClasses": []
         },
         "spaceId": {
@@ -952,161 +760,60 @@
           },
           "description": "",
           "displayName": "SpaceId",
-          "required": true,
-          "typeClasses": []
-        },
-        "text": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Text",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "gte": 1,
-                "lte": 4096,
-                "type": "text"
-              }
-            }
-          }
-        },
-        "threadId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ThreadId",
           "required": false,
           "typeClasses": []
-        }
-      },
-      "rid": "ri.action.post-message",
-      "status": "ACTIVE"
-    },
-    "remove-mention": {
-      "apiName": "remove-mention",
-      "description": "yoro.mention.remove: drop a mention (when the text is edited).",
-      "displayName": "Remove mention",
-      "operations": [
-        {
-          "objectTypeApiName": "Mention",
-          "type": "deleteObject"
-        }
-      ],
-      "parameters": {
-        "objectToDeleteParameter": {
-          "dataType": {
-            "objectApiName": "Mention",
-            "objectTypeApiName": "Mention",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Delete object",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.remove-mention",
-      "status": "ACTIVE"
-    },
-    "remove-reaction": {
-      "apiName": "remove-reaction",
-      "description": "yoro.reaction.remove: take a reaction back.",
-      "displayName": "Remove reaction",
-      "operations": [
-        {
-          "objectTypeApiName": "Reaction",
-          "type": "deleteObject"
-        }
-      ],
-      "parameters": {
-        "objectToDeleteParameter": {
-          "dataType": {
-            "objectApiName": "Reaction",
-            "objectTypeApiName": "Reaction",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Delete object",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.remove-reaction",
-      "status": "ACTIVE"
-    },
-    "revoke-message": {
-      "apiName": "revoke-message",
-      "description": "yoro.message.revoke: the sender unsends a message for everyone; the text is cleared and this cannot be undone.",
-      "displayName": "Unsend",
-      "operations": [
-        {
-          "objectTypeApiName": "Message",
-          "type": "modifyObject"
-        }
-      ],
-      "parameters": {
-        "objectToModifyParameter": {
-          "dataType": {
-            "objectApiName": "Message",
-            "objectTypeApiName": "Message",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Modify object",
-          "required": true,
-          "typeClasses": []
         },
-        "revokedAt": {
+        "updatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RevokedAt",
-          "required": true,
+          "displayName": "UpdatedAt",
+          "required": false,
           "typeClasses": []
         },
-        "state": {
+        "validationDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "State",
+          "displayName": "ValidationDigest",
           "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "revoked",
-                    "value": "revoked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
+          "typeClasses": []
         }
       },
-      "rid": "ri.action.revoke-message",
+      "rid": "ri.action.edit-message",
       "status": "ACTIVE"
     },
-    "start-thread": {
-      "apiName": "start-thread",
-      "description": "yoro.thread.start: start a thread from a top-level message of a threaded space.",
-      "displayName": "Reply in thread",
+    "post-message": {
+      "apiName": "post-message",
+      "description": "Posts a new message in a space authored by the acting member, with optional mentions and thread attachment.",
+      "displayName": "Post Message",
       "operations": [
         {
-          "objectTypeApiName": "Thread",
+          "objectTypeApiName": "Message",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "bodyText": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BodyText",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -1114,6 +821,334 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isEdited": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsEdited",
+          "required": false,
+          "typeClasses": []
+        },
+        "isRevoked": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsRevoked",
+          "required": false,
+          "typeClasses": []
+        },
+        "messageId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MessageId",
+          "required": true,
+          "typeClasses": []
+        },
+        "messageRole": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MessageRole",
+          "required": true,
+          "typeClasses": []
+        },
+        "messageState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MessageState",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sentAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SentAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "spaceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SpaceId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.post-message",
+      "status": "ACTIVE"
+    },
+    "start-thread": {
+      "apiName": "start-thread",
+      "description": "Creates a new reply thread attached to an existing message within a space.",
+      "displayName": "Start Thread",
+      "operations": [
+        {
+          "objectTypeApiName": "Thread",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isClosed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsClosed",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastReplyAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastReplyAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "messageId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MessageId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "replyCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ReplyCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "rootMessageId": {
@@ -1125,24 +1160,6 @@
           "required": true,
           "typeClasses": []
         },
-        "spaceId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SpaceId",
-          "required": true,
-          "typeClasses": []
-        },
-        "startedByMemberId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StartedByMemberId",
-          "required": true,
-          "typeClasses": []
-        },
         "threadId": {
           "dataType": {
             "type": "string"
@@ -1151,257 +1168,149 @@
           "displayName": "ThreadId",
           "required": true,
           "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.start-thread",
       "status": "ACTIVE"
-    },
-    "update-member": {
-      "apiName": "update-member",
-      "description": "yoro.member.update: accept an invite, change role or notification level.",
-      "displayName": "Member settings",
-      "operations": [
-        {
-          "objectTypeApiName": "Member",
-          "type": "modifyObject"
-        }
-      ],
-      "parameters": {
-        "notificationLevel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "NotificationLevel",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "all",
-                    "value": "all"
-                  },
-                  {
-                    "displayName": "threads-and-mentions",
-                    "value": "threads-and-mentions"
-                  },
-                  {
-                    "displayName": "mentions",
-                    "value": "mentions"
-                  },
-                  {
-                    "displayName": "off",
-                    "value": "off"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "objectToModifyParameter": {
-          "dataType": {
-            "objectApiName": "Member",
-            "objectTypeApiName": "Member",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Modify object",
-          "required": true,
-          "typeClasses": []
-        },
-        "role": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Role",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "manager",
-                    "value": "manager"
-                  },
-                  {
-                    "displayName": "member",
-                    "value": "member"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "state": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "State",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "joined",
-                    "value": "joined"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.update-member",
-      "status": "ACTIVE"
-    },
-    "update-space": {
-      "apiName": "update-space",
-      "description": "yoro.space.update: rename a space, change its description or whether outside people may join.",
-      "displayName": "Space details",
-      "operations": [
-        {
-          "objectTypeApiName": "Space",
-          "type": "modifyObject"
-        }
-      ],
-      "parameters": {
-        "description": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Description",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 150,
-                "type": "text"
-              }
-            }
-          }
-        },
-        "displayName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisplayName",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 128,
-                "type": "text"
-              }
-            }
-          }
-        },
-        "externalMembersAllowed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ExternalMembersAllowed",
-          "required": false,
-          "typeClasses": []
-        },
-        "objectToModifyParameter": {
-          "dataType": {
-            "objectApiName": "Space",
-            "objectTypeApiName": "Space",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Modify object",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.update-space",
-      "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
-  "interfaceTypes": {},
+  "interfaceTypes": {
+    "gov.DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "displayName": "gov.egressPermitted",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
+          "typeClasses": []
+        },
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.executionMode",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
+          "typeClasses": []
+        },
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.governanceStatus",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
+          "typeClasses": []
+        },
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.validationDigest",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "displayName": "gov.egressPermitted",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
+          "typeClasses": []
+        },
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.executionMode",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
+          "typeClasses": []
+        },
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.governanceStatus",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
+          "typeClasses": []
+        },
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.validationDigest",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
+    }
+  },
   "objectTypes": {
     "Member": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {},
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
       "linkTypes": [
         {
           "apiName": "space",
           "cardinality": "ONE",
           "displayName": "space",
           "foreignKeyPropertyApiName": "spaceId",
-          "linkTypeRid": "ri.Space.yoro-space-members.Member",
+          "linkTypeRid": "ri.Space.space-has-member.Member",
           "objectTypeApiName": "Space",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "sentMessages",
-          "cardinality": "MANY",
-          "displayName": "sentMessages",
-          "linkTypeRid": "ri.Member.yoro-member-messages.Message",
-          "objectTypeApiName": "Message",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "reactions",
-          "cardinality": "MANY",
-          "displayName": "reactions",
-          "linkTypeRid": "ri.Member.yoro-member-reactions.Reaction",
-          "objectTypeApiName": "Reaction",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "mentions",
-          "cardinality": "MANY",
-          "displayName": "mentions",
-          "linkTypeRid": "ri.Member.yoro-member-mentions.Mention",
-          "objectTypeApiName": "Mention",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "person",
-          "cardinality": "ONE",
-          "displayName": "person",
-          "foreignKeyPropertyApiName": "personId",
-          "linkTypeRid": "ri.Person.yoro-member-person.Member",
-          "objectTypeApiName": "Person",
           "status": "ACTIVE"
         }
       ],
@@ -1409,7 +1318,7 @@
         "aliases": [],
         "apiName": "Member",
         "datasources": [],
-        "description": "A person (renrakusaki Person) or an agent in a space, with role, read position and notification level.",
+        "description": "A participant in a space, either a human user or an agent.",
         "displayName": "Member",
         "icon": {
           "color": "#2D72D2",
@@ -1419,72 +1328,12 @@
         "pluralDisplayName": "",
         "primaryKey": "memberId",
         "properties": {
-          "actorKind": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorKind",
-            "rid": "ri.Member.actorKind",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "agentHandle": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AgentHandle",
-            "rid": "ri.Member.agentHandle",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "audience": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Audience",
-            "rid": "ri.Member.audience",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "consentExpiresAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ConsentExpiresAt",
-            "rid": "ri.Member.consentExpiresAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "consentRecordDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ConsentRecordDigest",
-            "rid": "ri.Member.consentRecordDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "consentScope": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ConsentScope",
-            "rid": "ri.Member.consentScope",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Member.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1503,24 +1352,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "invitedByHandle": {
+          "egressPermitted": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "InvitedByHandle",
-            "rid": "ri.Member.invitedByHandle",
+            "displayName": "EgressPermitted",
+            "rid": "ri.Member.egressPermitted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastReadAt": {
+          "executionMode": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastReadAt",
-            "rid": "ri.Member.lastReadAt",
+            "displayName": "ExecutionMode",
+            "rid": "ri.Member.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Member.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "memberAudience": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MemberAudience",
+            "rid": "ri.Member.memberAudience",
             "status": {
               "type": "active"
             },
@@ -1551,6 +1424,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "memberRole": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MemberRole",
+            "rid": "ri.Member.memberRole",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "memberState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MemberState",
+            "rid": "ri.Member.memberState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "notificationLevel": {
             "dataType": {
               "type": "string"
@@ -1563,12 +1460,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ownerConfirmed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "OwnerConfirmed",
-            "rid": "ri.Member.ownerConfirmed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Member.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1587,12 +1484,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "role": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Role",
-            "rid": "ri.Member.role",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Member.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1611,24 +1508,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "state": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "State",
-            "rid": "ri.Member.state",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
             "rid": "ri.Member.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.Member.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1644,24 +1541,22 @@
     },
     "Mention": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {},
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
       "linkTypes": [
         {
           "apiName": "message",
           "cardinality": "ONE",
           "displayName": "message",
           "foreignKeyPropertyApiName": "messageId",
-          "linkTypeRid": "ri.Message.yoro-message-mentions.Mention",
+          "linkTypeRid": "ri.Message.message-has-mention.Mention",
           "objectTypeApiName": "Message",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "mentionedMember",
-          "cardinality": "ONE",
-          "displayName": "mentionedMember",
-          "foreignKeyPropertyApiName": "mentionedMemberId",
-          "linkTypeRid": "ri.Member.yoro-member-mentions.Mention",
-          "objectTypeApiName": "Member",
           "status": "ACTIVE"
         }
       ],
@@ -1669,7 +1564,7 @@
         "aliases": [],
         "apiName": "Mention",
         "datasources": [],
-        "description": "An @mention in a message: one member, or @all members of the space.",
+        "description": "An @-mention reference within a message pointing to a member or all members.",
         "displayName": "Mention",
         "icon": {
           "color": "#2D72D2",
@@ -1679,12 +1574,84 @@
         "pluralDisplayName": "",
         "primaryKey": "mentionId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Mention.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.Mention.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.Mention.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.Mention.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Mention.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "handle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Handle",
+            "rid": "ri.Mention.handle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isResolved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsResolved",
+            "rid": "ri.Mention.isResolved",
             "status": {
               "type": "active"
             },
@@ -1715,24 +1682,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mentionedMemberId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MentionedMemberId",
-            "rid": "ri.Mention.mentionedMemberId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "messageId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "MessageId",
             "rid": "ri.Mention.messageId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Mention.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Mention.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Mention.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.Mention.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1748,49 +1751,46 @@
     },
     "Message": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {},
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
       "linkTypes": [
         {
           "apiName": "space",
           "cardinality": "ONE",
           "displayName": "space",
           "foreignKeyPropertyApiName": "spaceId",
-          "linkTypeRid": "ri.Space.yoro-space-messages.Message",
+          "linkTypeRid": "ri.Space.space-has-message.Message",
           "objectTypeApiName": "Space",
           "status": "ACTIVE"
         },
         {
-          "apiName": "thread",
-          "cardinality": "ONE",
-          "displayName": "thread",
-          "foreignKeyPropertyApiName": "threadId",
-          "linkTypeRid": "ri.Thread.yoro-thread-messages.Message",
-          "objectTypeApiName": "Thread",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "sender",
-          "cardinality": "ONE",
-          "displayName": "sender",
-          "foreignKeyPropertyApiName": "senderMemberId",
-          "linkTypeRid": "ri.Member.yoro-member-messages.Message",
-          "objectTypeApiName": "Member",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "reactions",
+          "apiName": "threads",
           "cardinality": "MANY",
-          "displayName": "reactions",
-          "linkTypeRid": "ri.Message.yoro-message-reactions.Reaction",
-          "objectTypeApiName": "Reaction",
+          "displayName": "threads",
+          "linkTypeRid": "ri.Message.message-has-thread.Thread",
+          "objectTypeApiName": "Thread",
           "status": "ACTIVE"
         },
         {
           "apiName": "mentions",
           "cardinality": "MANY",
           "displayName": "mentions",
-          "linkTypeRid": "ri.Message.yoro-message-mentions.Mention",
+          "linkTypeRid": "ri.Message.message-has-mention.Mention",
           "objectTypeApiName": "Mention",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "reactions",
+          "cardinality": "MANY",
+          "displayName": "reactions",
+          "linkTypeRid": "ri.Message.message-has-reaction.Reaction",
+          "objectTypeApiName": "Reaction",
           "status": "ACTIVE"
         }
       ],
@@ -1798,7 +1798,7 @@
         "aliases": [],
         "apiName": "Message",
         "datasources": [],
-        "description": "A message in a space (optionally in a thread). Agent turns of an agent chat (formerly ChatMessage) have role `agent`.",
+        "description": "A single message posted in a space, authored by a user, agent, or system.",
         "displayName": "Message",
         "icon": {
           "color": "#2D72D2",
@@ -1808,12 +1808,96 @@
         "pluralDisplayName": "",
         "primaryKey": "messageId",
         "properties": {
+          "bodyText": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BodyText",
+            "rid": "ri.Message.bodyText",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Message.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.Message.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.Message.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.Message.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Message.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isEdited": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsEdited",
+            "rid": "ri.Message.isEdited",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isRevoked": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsRevoked",
+            "rid": "ri.Message.isRevoked",
             "status": {
               "type": "active"
             },
@@ -1832,36 +1916,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "revokedAt": {
+          "messageRole": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MessageRole",
+            "rid": "ri.Message.messageRole",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "messageState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MessageState",
+            "rid": "ri.Message.messageState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Message.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Message.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sentAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RevokedAt",
-            "rid": "ri.Message.revokedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "role": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Role",
-            "rid": "ri.Message.role",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "senderMemberId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SenderMemberId",
-            "rid": "ri.Message.senderMemberId",
+            "displayName": "SentAt",
+            "rid": "ri.Message.sentAt",
             "status": {
               "type": "active"
             },
@@ -1880,48 +1988,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "state": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "State",
-            "rid": "ri.Message.state",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "text": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Text",
-            "rid": "ri.Message.text",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "threadId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ThreadId",
-            "rid": "ri.Message.threadId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
             "rid": "ri.Message.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.Message.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1935,71 +2019,24 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "Person": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {},
-      "linkTypes": [
-        {
-          "apiName": "yoroMemberships",
-          "cardinality": "MANY",
-          "displayName": "yoroMemberships",
-          "linkTypeRid": "ri.Person.yoro-member-person.Member",
-          "objectTypeApiName": "Member",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "Person",
-        "datasources": [],
-        "displayName": "Person",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "personId",
-        "properties": {
-          "personId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "personId",
-            "rid": "ri.Person.personId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.Person",
-        "status": "ACTIVE",
-        "titleProperty": "personId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
     "Reaction": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {},
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
       "linkTypes": [
         {
           "apiName": "message",
           "cardinality": "ONE",
           "displayName": "message",
           "foreignKeyPropertyApiName": "messageId",
-          "linkTypeRid": "ri.Message.yoro-message-reactions.Reaction",
+          "linkTypeRid": "ri.Message.message-has-reaction.Reaction",
           "objectTypeApiName": "Message",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "member",
-          "cardinality": "ONE",
-          "displayName": "member",
-          "foreignKeyPropertyApiName": "memberId",
-          "linkTypeRid": "ri.Member.yoro-member-reactions.Reaction",
-          "objectTypeApiName": "Member",
           "status": "ACTIVE"
         }
       ],
@@ -2007,7 +2044,7 @@
         "aliases": [],
         "apiName": "Reaction",
         "datasources": [],
-        "description": "One emoji reaction by one member on one message.",
+        "description": "An emoji or symbol reaction added by a member to a message.",
         "displayName": "Reaction",
         "icon": {
           "color": "#2D72D2",
@@ -2017,6 +2054,18 @@
         "pluralDisplayName": "",
         "primaryKey": "reactionId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Reaction.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2029,24 +2078,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "emoji": {
+          "egressPermitted": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "Emoji",
-            "rid": "ri.Reaction.emoji",
+            "displayName": "EgressPermitted",
+            "rid": "ri.Reaction.egressPermitted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "memberId": {
+          "emojiSymbol": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MemberId",
-            "rid": "ri.Reaction.memberId",
+            "displayName": "EmojiSymbol",
+            "rid": "ri.Reaction.emojiSymbol",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.Reaction.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Reaction.governanceStatus",
             "status": {
               "type": "active"
             },
@@ -2065,6 +2138,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Reaction.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reactedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReactedAt",
+            "rid": "ri.Reaction.reactedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reactionCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ReactionCount",
+            "rid": "ri.Reaction.reactionCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "reactionId": {
             "dataType": {
               "type": "string"
@@ -2076,40 +2185,93 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Reaction.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Reaction.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.Reaction.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.Reaction",
         "status": "ACTIVE",
-        "titleProperty": "emoji"
+        "titleProperty": "reactionId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "Space": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {},
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
       "linkTypes": [
         {
           "apiName": "members",
           "cardinality": "MANY",
           "displayName": "members",
-          "linkTypeRid": "ri.Space.yoro-space-members.Member",
+          "linkTypeRid": "ri.Space.space-has-member.Member",
           "objectTypeApiName": "Member",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "threads",
-          "cardinality": "MANY",
-          "displayName": "threads",
-          "linkTypeRid": "ri.Space.yoro-space-threads.Thread",
-          "objectTypeApiName": "Thread",
           "status": "ACTIVE"
         },
         {
           "apiName": "messages",
           "cardinality": "MANY",
           "displayName": "messages",
-          "linkTypeRid": "ri.Space.yoro-space-messages.Message",
+          "linkTypeRid": "ri.Space.space-has-message.Message",
           "objectTypeApiName": "Message",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yoro-chat-ontology-to-repository-anchor.Space",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yoro-chat-ontology-to-canonical-parent.Space",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -2117,7 +2279,7 @@
         "aliases": [],
         "apiName": "Space",
         "datasources": [],
-        "description": "A conversation: a named space, a group chat, a direct message, or an agent chat (formerly ChatSession).",
+        "description": "A chat space that can be a regular space, group chat, direct message, or agent-chat conversation.",
         "displayName": "Space",
         "icon": {
           "color": "#2D72D2",
@@ -2127,24 +2289,12 @@
         "pluralDisplayName": "",
         "primaryKey": "spaceId",
         "properties": {
-          "agentModelId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AgentModelId",
-            "rid": "ri.Space.agentModelId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "archivedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ArchivedAt",
-            "rid": "ri.Space.archivedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Space.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2163,30 +2313,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdByHandle": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CreatedByHandle",
-            "rid": "ri.Space.createdByHandle",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "description": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Description",
-            "rid": "ri.Space.description",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "displayName": {
             "dataType": {
               "type": "string"
@@ -2199,12 +2325,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "externalMembersAllowed": {
+          "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "ExternalMembersAllowed",
-            "rid": "ri.Space.externalMembersAllowed",
+            "displayName": "EgressPermitted",
+            "rid": "ri.Space.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.Space.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Space.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isArchived": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsArchived",
+            "rid": "ri.Space.isArchived",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "modelId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ModelId",
+            "rid": "ri.Space.modelId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Space.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Space.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2223,36 +2421,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "spaceState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SpaceState",
+            "rid": "ri.Space.spaceState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "spaceType": {
             "dataType": {
               "type": "string"
             },
             "displayName": "SpaceType",
             "rid": "ri.Space.spaceType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "state": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "State",
-            "rid": "ri.Space.state",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "threaded": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Threaded",
-            "rid": "ri.Space.threaded",
             "status": {
               "type": "active"
             },
@@ -2270,32 +2456,43 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.Space.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.Space",
         "status": "ACTIVE",
-        "titleProperty": "displayName"
+        "titleProperty": "spaceId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "Thread": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {},
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
       "linkTypes": [
         {
-          "apiName": "space",
+          "apiName": "rootMessage",
           "cardinality": "ONE",
-          "displayName": "space",
-          "foreignKeyPropertyApiName": "spaceId",
-          "linkTypeRid": "ri.Space.yoro-space-threads.Thread",
-          "objectTypeApiName": "Space",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "messages",
-          "cardinality": "MANY",
-          "displayName": "messages",
-          "linkTypeRid": "ri.Thread.yoro-thread-messages.Message",
+          "displayName": "rootMessage",
+          "foreignKeyPropertyApiName": "messageId",
+          "linkTypeRid": "ri.Message.message-has-thread.Thread",
           "objectTypeApiName": "Message",
           "status": "ACTIVE"
         }
@@ -2304,7 +2501,7 @@
         "aliases": [],
         "apiName": "Thread",
         "datasources": [],
-        "description": "A reply thread in a threaded space, started from one message.",
+        "description": "A reply thread attached to a message within a space.",
         "displayName": "Thread",
         "icon": {
           "color": "#2D72D2",
@@ -2314,12 +2511,132 @@
         "pluralDisplayName": "",
         "primaryKey": "threadId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Thread.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.Thread.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.Thread.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.Thread.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Thread.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isClosed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsClosed",
+            "rid": "ri.Thread.isClosed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastReplyAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastReplyAt",
+            "rid": "ri.Thread.lastReplyAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "messageId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MessageId",
+            "rid": "ri.Thread.messageId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Thread.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "replyCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ReplyCount",
+            "rid": "ri.Thread.replyCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Thread.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2338,36 +2655,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "spaceId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SpaceId",
-            "rid": "ri.Thread.spaceId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "startedByMemberId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "StartedByMemberId",
-            "rid": "ri.Thread.startedByMemberId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "threadId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ThreadId",
             "rid": "ri.Thread.threadId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Thread.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.Thread.validationDigest",
             "status": {
               "type": "active"
             },
@@ -2380,15 +2697,178 @@
         "titleProperty": "threadId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yoroChatOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "yoroChatOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yoro-chat-ontology-to-repository-anchor.Space",
+          "objectTypeApiName": "Space",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yoroChatOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "yoroChatOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yoro-chat-ontology-to-canonical-parent.Space",
+          "objectTypeApiName": "Space",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppYoro",
-    "description": "User ontology for Yoro (spaces, members, threads, messages, reactions and mentions; agent chats merged in), measured against Google Chat.",
+    "description": "A chat-domain ontology for the Yoro application covering spaces, members, messages, threads, mentions, and reactions with agent-chat support.",
     "displayName": "Yoro Chat Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-yoro-v1"
   },
   "queryTypes": {},
-  "sharedPropertyTypes": {},
+  "sharedPropertyTypes": {
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
+      "typeClasses": []
+    },
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
+      "typeClasses": []
+    },
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
+      "typeClasses": []
+    },
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
+      "typeClasses": []
+    }
+  },
   "valueTypes": {}
 }

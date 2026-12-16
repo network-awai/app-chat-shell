@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Space } from './Space.js';
 import type { Message } from './Message.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,14 +16,34 @@ import type {
 } from '@osdk/client';
 
 export namespace Thread {
-  export type PropertyKeys = 'createdAt' | 'rootMessageId' | 'spaceId' | 'startedByMemberId' | 'threadId';
+  export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'isClosed'
+    | 'lastReplyAt'
+    | 'messageId'
+    | 'ontologyVerificationState'
+    | 'replyCount'
+    | 'repositoryAnchorId'
+    | 'rootMessageId'
+    | 'threadId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly messages: Message.ObjectSet;
-    readonly space: $SingleLinkAccessor<Space>;
+    readonly rootMessage: $SingleLinkAccessor<Message>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -34,27 +53,81 @@ export namespace Thread {
     /**
      *   property status: active
      *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsClosed'
+     */
+    readonly isClosed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastReplyAt'
+     */
+    readonly lastReplyAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MessageId'
+     */
+    readonly messageId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReplyCount'
+     */
+    readonly replyCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RootMessageId'
      */
     readonly rootMessageId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpaceId'
-     */
-    readonly spaceId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StartedByMemberId'
-     */
-    readonly startedByMemberId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ThreadId'
      */
     readonly threadId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -85,7 +158,7 @@ export interface Thread extends $ObjectTypeDefinition {
     strictProps: Thread.StrictProps;
     requiredProps: 'threadId';
     apiName: 'Thread';
-    description: 'A reply thread in a threaded space, started from one message.';
+    description: 'A reply thread attached to a message within a space.';
     displayName: 'Thread';
     icon: {
       type: 'blueprint';
@@ -93,16 +166,25 @@ export interface Thread extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      messages: $ObjectMetadata.Link<Message, true>;
-      space: $ObjectMetadata.Link<Space, false>;
+      rootMessage: $ObjectMetadata.Link<Message, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'threadId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -112,27 +194,81 @@ export interface Thread extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsClosed'
+       */
+      isClosed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastReplyAt'
+       */
+      lastReplyAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MessageId'
+       */
+      messageId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReplyCount'
+       */
+      replyCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RootMessageId'
        */
       rootMessageId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpaceId'
-       */
-      spaceId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StartedByMemberId'
-       */
-      startedByMemberId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ThreadId'
        */
       threadId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.Thread';
     status: 'ACTIVE';
