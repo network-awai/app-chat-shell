@@ -1,7 +1,7 @@
 <!-- Auto-generated from osdk/ontology.mts + osdk/ontology.oac.kotoba. Do not hand-edit. -->
-# network-awai/app-chat-shell — Palantir OSDK & Kotoba OaC
+# network-awai/app-yoro — Palantir OSDK & Kotoba OaC
 
-- **Ontology RID**: `ri.ontology.main.ontology.network-awai-app-chat-shell-v1`
+- **Ontology RID**: `ri.ontology.main.ontology.network-awai-app-yoro-v1`
 - **Display Name**: Etzhayyim Chat Shell Ontology
 - **Verification State**: `hypothesis`
 - **Canonical Interface**: `gov.DomainGovernedArtifact` (zero local interface duplication)

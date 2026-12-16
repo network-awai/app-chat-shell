@@ -1,14 +1,14 @@
 {
-  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-chat-shell-v1",
-  "ontologyApiName": "networkAwaiAppChatShell",
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-yoro-v1",
+  "ontologyApiName": "networkAwaiAppYoro",
   "ontologySha256": "0c621a13c84eb9bccb82ef67154ae47cb012278f036acba7b2eff5074d664dcf",
-  "ontologyMetadataSha256": "e174131b1fad197f1aef56b18db0fc152ae590e19396929e80bbc8f04ce03252",
-  "sdkTreeSha256": "fb17ccd20778020f76bc7d04fb10fcf16ebcbb3c3e6ddce59961d3f7010edf2b",
+  "ontologyMetadataSha256": "921e626ddbb55d112abbae37e2f746c9c4f02bf862108f6dfc4f1a87ec986f6a",
+  "sdkTreeSha256": "14cfd92c851e39e6500ba381fb852ee8f557f58d6d6f078e081fc27c94acc6e6",
   "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "3671c36defba112f4eae2c212c89242a1cf0fd57d6c106de5910d1bd144de61d"
+      "sha256": "08114d819e5ed643f9bddcccc0f0b4312f4c23934b3e267cc555aab582bfcf88"
     },
     {
       "path": "sdk/index.ts",

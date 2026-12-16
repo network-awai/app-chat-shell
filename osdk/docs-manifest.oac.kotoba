@@ -1,10 +1,10 @@
-; Markdown Documentation OaC Manifest for network-awai/app-chat-shell
+; Markdown Documentation OaC Manifest for network-awai/app-yoro
 ; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
 
 (ontology network.awai.etzhayyimchatshell.docs
   (:version 1)
   (:schema-version "kotoba/oac/v1")
-  (:authority "network-awai/app-chat-shell")
+  (:authority "network-awai/app-yoro")
   (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
   (:md-count 3)
   (:full-text-held false)
