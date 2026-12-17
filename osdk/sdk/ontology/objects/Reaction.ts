@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Message } from './Message.js';
-import type { Member } from './Member.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,14 +16,33 @@ import type {
 } from '@osdk/client';
 
 export namespace Reaction {
-  export type PropertyKeys = 'createdAt' | 'emoji' | 'memberId' | 'messageId' | 'reactionId';
+  export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'egressPermitted'
+    | 'emojiSymbol'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'messageId'
+    | 'ontologyVerificationState'
+    | 'reactedAt'
+    | 'reactionCount'
+    | 'reactionId'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly member: $SingleLinkAccessor<Member>;
     readonly message: $SingleLinkAccessor<Message>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -34,15 +52,27 @@ export namespace Reaction {
     /**
      *   property status: active
      *
-     *   display name: 'Emoji'
+     *   display name: 'EgressPermitted'
      */
-    readonly emoji: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberId'
+     *   display name: 'EmojiSymbol'
      */
-    readonly memberId: $PropType['string'] | undefined;
+    readonly emojiSymbol: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,9 +82,45 @@ export namespace Reaction {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReactedAt'
+     */
+    readonly reactedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReactionCount'
+     */
+    readonly reactionCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ReactionId'
      */
     readonly reactionId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -85,7 +151,7 @@ export interface Reaction extends $ObjectTypeDefinition {
     strictProps: Reaction.StrictProps;
     requiredProps: 'reactionId';
     apiName: 'Reaction';
-    description: 'One emoji reaction by one member on one message.';
+    description: 'An emoji or symbol reaction added by a member to a message.';
     displayName: 'Reaction';
     icon: {
       type: 'blueprint';
@@ -93,10 +159,13 @@ export interface Reaction extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      member: $ObjectMetadata.Link<Member, false>;
       message: $ObjectMetadata.Link<Message, false>;
     };
     pluralDisplayName: '';
@@ -106,21 +175,39 @@ export interface Reaction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Emoji'
+       *   display name: 'EgressPermitted'
        */
-      emoji: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberId'
+       *   display name: 'EmojiSymbol'
        */
-      memberId: $PropertyDef<'string', 'nullable', 'single'>;
+      emojiSymbol: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -130,13 +217,49 @@ export interface Reaction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReactedAt'
+       */
+      reactedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReactionCount'
+       */
+      reactionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ReactionId'
        */
       reactionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.Reaction';
     status: 'ACTIVE';
-    titleProperty: 'emoji';
+    titleProperty: 'reactionId';
     type: 'object';
     visibility: undefined;
   };

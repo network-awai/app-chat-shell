@@ -2,10 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Space } from './Space.js';
-import type { Message } from './Message.js';
-import type { Reaction } from './Reaction.js';
-import type { Mention } from './Mention.js';
-import type { Person } from './Person.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,30 +17,25 @@ import type {
 
 export namespace Member {
   export type PropertyKeys =
-    | 'actorKind'
-    | 'agentHandle'
-    | 'audience'
-    | 'consentExpiresAt'
-    | 'consentRecordDigest'
-    | 'consentScope'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'invitedByHandle'
-    | 'lastReadAt'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'memberAudience'
     | 'memberId'
     | 'memberKind'
+    | 'memberRole'
+    | 'memberState'
     | 'notificationLevel'
-    | 'ownerConfirmed'
+    | 'ontologyVerificationState'
     | 'personId'
-    | 'role'
+    | 'repositoryAnchorId'
     | 'spaceId'
-    | 'state'
-    | 'updatedAt';
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly mentions: Mention.ObjectSet;
-    readonly person: $SingleLinkAccessor<Person>;
-    readonly reactions: Reaction.ObjectSet;
-    readonly sentMessages: Message.ObjectSet;
     readonly space: $SingleLinkAccessor<Space>;
   }
 
@@ -52,39 +43,9 @@ export namespace Member {
     /**
      *   property status: active
      *
-     *   display name: 'ActorKind'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorKind: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AgentHandle'
-     */
-    readonly agentHandle: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Audience'
-     */
-    readonly audience: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConsentExpiresAt'
-     */
-    readonly consentExpiresAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConsentRecordDigest'
-     */
-    readonly consentRecordDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConsentScope'
-     */
-    readonly consentScope: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,15 +55,27 @@ export namespace Member {
     /**
      *   property status: active
      *
-     *   display name: 'InvitedByHandle'
+     *   display name: 'EgressPermitted'
      */
-    readonly invitedByHandle: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastReadAt'
+     *   display name: 'ExecutionMode'
      */
-    readonly lastReadAt: $PropType['timestamp'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MemberAudience'
+     */
+    readonly memberAudience: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,15 +91,27 @@ export namespace Member {
     /**
      *   property status: active
      *
+     *   display name: 'MemberRole'
+     */
+    readonly memberRole: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MemberState'
+     */
+    readonly memberState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'NotificationLevel'
      */
     readonly notificationLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OwnerConfirmed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ownerConfirmed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -136,9 +121,9 @@ export namespace Member {
     /**
      *   property status: active
      *
-     *   display name: 'Role'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly role: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,15 +133,15 @@ export namespace Member {
     /**
      *   property status: active
      *
-     *   display name: 'State'
-     */
-    readonly state: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -187,7 +172,7 @@ export interface Member extends $ObjectTypeDefinition {
     strictProps: Member.StrictProps;
     requiredProps: 'memberId';
     apiName: 'Member';
-    description: 'A person (renrakusaki Person) or an agent in a space, with role, read position and notification level.';
+    description: 'A participant in a space, either a human user or an agent.';
     displayName: 'Member';
     icon: {
       type: 'blueprint';
@@ -195,13 +180,13 @@ export interface Member extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      mentions: $ObjectMetadata.Link<Mention, true>;
-      person: $ObjectMetadata.Link<Person, false>;
-      reactions: $ObjectMetadata.Link<Reaction, true>;
-      sentMessages: $ObjectMetadata.Link<Message, true>;
       space: $ObjectMetadata.Link<Space, false>;
     };
     pluralDisplayName: '';
@@ -211,39 +196,9 @@ export interface Member extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorKind'
+       *   display name: 'CanonicalTargetId'
        */
-      actorKind: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AgentHandle'
-       */
-      agentHandle: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Audience'
-       */
-      audience: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConsentExpiresAt'
-       */
-      consentExpiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConsentRecordDigest'
-       */
-      consentRecordDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConsentScope'
-       */
-      consentScope: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -253,15 +208,27 @@ export interface Member extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InvitedByHandle'
+       *   display name: 'EgressPermitted'
        */
-      invitedByHandle: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastReadAt'
+       *   display name: 'ExecutionMode'
        */
-      lastReadAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MemberAudience'
+       */
+      memberAudience: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -277,15 +244,27 @@ export interface Member extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'MemberRole'
+       */
+      memberRole: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MemberState'
+       */
+      memberState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'NotificationLevel'
        */
       notificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OwnerConfirmed'
+       *   display name: 'OntologyVerificationState'
        */
-      ownerConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -295,9 +274,9 @@ export interface Member extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Role'
+       *   display name: 'RepositoryAnchorId'
        */
-      role: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -307,15 +286,15 @@ export interface Member extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'State'
-       */
-      state: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.Member';
     status: 'ACTIVE';

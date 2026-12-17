@@ -11,20 +11,38 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace addReaction {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    emoji: {
-      displayName: 'Emoji';
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    emojiSymbol: {
+      displayName: 'EmojiSymbol';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    memberId: {
-      displayName: 'MemberId';
+    executionMode: {
+      displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -32,8 +50,26 @@ export namespace addReaction {
     messageId: {
       displayName: 'MessageId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reactedAt: {
+      displayName: 'ReactedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    reactionCount: {
+      displayName: 'ReactionCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     reactionId: {
       displayName: 'ReactionId';
@@ -41,27 +77,63 @@ export namespace addReaction {
       nullable: false;
       type: 'string';
     };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * yoro.reaction.add: a joined member reacts with an emoji (once per emoji).
+   * Adds an emoji reaction to a message by a member.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly emoji: ActionParam.PrimitiveType<'string'>;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly memberId: ActionParam.PrimitiveType<'string'>;
+    readonly emojiSymbol: ActionParam.PrimitiveType<'string'>;
 
-    readonly messageId: ActionParam.PrimitiveType<'string'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly messageId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reactedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly reactionCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly reactionId: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * yoro.reaction.add: a joined member reacts with an emoji (once per emoji).
+     * Adds an emoji reaction to a message by a member.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: addReaction.Params,
@@ -76,18 +148,32 @@ export namespace addReaction {
 }
 
 /**
- * yoro.reaction.add: a joined member reacts with an emoji (once per emoji).
+ * Adds an emoji reaction to a message by a member.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} emoji
- * @param {ActionParam.PrimitiveType<"string">} memberId
- * @param {ActionParam.PrimitiveType<"string">} messageId
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} emojiSymbol
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [messageId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} reactedAt
+ * @param {ActionParam.PrimitiveType<"integer">} reactionCount
  * @param {ActionParam.PrimitiveType<"string">} reactionId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface addReaction extends ActionDefinition<addReaction.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'addReaction';
-    description: 'yoro.reaction.add: a joined member reacts with an emoji (once per emoji).';
-    displayName: 'React';
+    description: 'Adds an emoji reaction to a message by a member.';
+    displayName: 'Add Reaction';
     modifiedEntities: {
       Reaction: {
         created: true;

@@ -2,8 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Member } from './Member.js';
-import type { Thread } from './Thread.js';
 import type { Message } from './Message.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,38 +20,36 @@ import type {
 
 export namespace Space {
   export type PropertyKeys =
-    | 'agentModelId'
-    | 'archivedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'createdByHandle'
-    | 'description'
     | 'displayName'
-    | 'externalMembersAllowed'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'isArchived'
+    | 'modelId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'spaceId'
+    | 'spaceState'
     | 'spaceType'
-    | 'state'
-    | 'threaded'
-    | 'updatedAt';
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly members: Member.ObjectSet;
     readonly messages: Message.ObjectSet;
-    readonly threads: Thread.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AgentModelId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly agentModelId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ArchivedAt'
-     */
-    readonly archivedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,27 +59,51 @@ export namespace Space {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedByHandle'
-     */
-    readonly createdByHandle: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Description'
-     */
-    readonly description: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'DisplayName'
      */
     readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ExternalMembersAllowed'
+     *   display name: 'EgressPermitted'
      */
-    readonly externalMembersAllowed: $PropType['boolean'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsArchived'
+     */
+    readonly isArchived: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ModelId'
+     */
+    readonly modelId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,27 +113,27 @@ export namespace Space {
     /**
      *   property status: active
      *
+     *   display name: 'SpaceState'
+     */
+    readonly spaceState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SpaceType'
      */
     readonly spaceType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'State'
-     */
-    readonly state: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Threaded'
-     */
-    readonly threaded: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -141,7 +164,7 @@ export interface Space extends $ObjectTypeDefinition {
     strictProps: Space.StrictProps;
     requiredProps: 'spaceId';
     apiName: 'Space';
-    description: 'A conversation: a named space, a group chat, a direct message, or an agent chat (formerly ChatSession).';
+    description: 'A chat space that can be a regular space, group chat, direct message, or agent-chat conversation.';
     displayName: 'Space';
     icon: {
       type: 'blueprint';
@@ -149,12 +172,17 @@ export interface Space extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       members: $ObjectMetadata.Link<Member, true>;
       messages: $ObjectMetadata.Link<Message, true>;
-      threads: $ObjectMetadata.Link<Thread, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'spaceId';
@@ -163,15 +191,9 @@ export interface Space extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AgentModelId'
+       *   display name: 'CanonicalTargetId'
        */
-      agentModelId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ArchivedAt'
-       */
-      archivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,27 +203,51 @@ export interface Space extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedByHandle'
-       */
-      createdByHandle: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Description'
-       */
-      description: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'DisplayName'
        */
       displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExternalMembersAllowed'
+       *   display name: 'EgressPermitted'
        */
-      externalMembersAllowed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsArchived'
+       */
+      isArchived: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ModelId'
+       */
+      modelId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,31 +257,31 @@ export interface Space extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'SpaceState'
+       */
+      spaceState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SpaceType'
        */
       spaceType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'State'
-       */
-      state: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Threaded'
-       */
-      threaded: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.Space';
     status: 'ACTIVE';
-    titleProperty: 'displayName';
+    titleProperty: 'spaceId';
     type: 'object';
     visibility: undefined;
   };

@@ -1,156 +1,564 @@
-// User ontology for network-awai/app-yoro (Yoro, a chat app measured against Google Chat).
-// Only chat data lives here. The former ChatSession / ChatMessage are merged in: an agent chat is
-// a Space of type `agent-chat` (with the model id), and its turns are Messages with role `agent`.
-// Infrastructure records (AuthIdentity, AgentGatewayRoute, CaptchaChallenge, SodaiSubmission) and
-// the governance-core anchors live in osdk/repo-meta/ontology.mts.
-//
-// Cross-app reference (by api name, never copied):
-//   Member.personId -> Person (network-awai/app-renrakusaki)
-import { bool, createAction, deleteAction, foreignObject, link, modifyAction, object, str, ts } from "./maker-kit.mts";
+import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
+  defineCreateObjectAction,
+  defineLink,
+  defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
+} from "@osdk/maker";
 
-export const SPACE_TYPES = ["space", "group-chat", "direct-message", "agent-chat"] as const;
-export const SPACE_STATES = ["active", "archived"] as const;
-export const MEMBER_KINDS = ["human", "agent"] as const;
-export const MEMBER_ROLES = ["manager", "member"] as const;
-export const MEMBER_STATES = ["invited", "joined", "left"] as const;
-export const MEMBER_AUDIENCES = ["owned-org", "external-link", "external-send"] as const;
-export const NOTIFICATION_LEVELS = ["all", "threads-and-mentions", "mentions", "off"] as const;
-export const MESSAGE_STATES = ["sent", "edited", "revoked"] as const;
-export const MESSAGE_ROLES = ["user", "agent", "system"] as const;
-export const MENTION_KINDS = ["member", "all"] as const;
-const HANDLE = "^[a-z0-9][a-z0-9-]{2,62}[a-z0-9]$";
+const str = () => ({ type: "string" as const });
+const int = () => ({ type: "integer" as const });
+const dbl = () => ({ type: "double" as const });
+const bool = () => ({ type: "boolean" as const });
+const ts = () => ({ type: "timestamp" as const });
 
-export const personRef = foreignObject("Person", "Person", "People", "personId");
+const oneOf = (values: readonly string[]) => ({
+  type: "oneOf" as const,
+  oneOf: values.map((value) => ({
+    label: value,
+    value: { type: "string" as const, string: value },
+  })),
+});
 
-// ---------------------------------------------------------------------------
-// Object types
-// ---------------------------------------------------------------------------
-export const space = object({
-  apiName: "Space", displayName: "Space", pluralDisplayName: "Spaces",
-  description: "A conversation: a named space, a group chat, a direct message, or an agent chat (formerly ChatSession).",
-  primaryKey: "spaceId", title: "displayName",
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
+  customParameterType: "string" as const,
+  required: true,
+  allowedValues: oneOf(values),
+});
+
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
+
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objSpace = defineObject({
+  apiName: "Space",
+  displayName: "Space",
+  pluralDisplayName: "Spaces",
+  description: "A chat space that can be a regular space, group chat, direct message, or agent-chat conversation.",
+  primaryKeyPropertyApiName: "spaceId",
+  titlePropertyApiName: "spaceId",
+  implementsInterfaces: interfaceMapping,
   properties: {
-    spaceId: str, displayName: str, description: str, spaceType: str, state: str, threaded: bool,
-    externalMembersAllowed: bool, agentModelId: str, createdByHandle: str, createdAt: ts, updatedAt: ts, archivedAt: ts,
+    spaceId: str(),
+    spaceType: str(),
+    spaceState: str(),
+    displayName: str(),
+    modelId: str(),
+    isArchived: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const member = object({
-  apiName: "Member", displayName: "Member", pluralDisplayName: "Members",
-  description: "A person (renrakusaki Person) or an agent in a space, with role, read position and notification level.",
-  primaryKey: "memberId", title: "memberId",
+export const objMember = defineObject({
+  apiName: "Member",
+  displayName: "Member",
+  pluralDisplayName: "Members",
+  description: "A participant in a space, either a human user or an agent.",
+  primaryKeyPropertyApiName: "memberId",
+  titlePropertyApiName: "memberId",
+  implementsInterfaces: interfaceMapping,
   properties: {
-    memberId: str, spaceId: str, memberKind: str, personId: str, agentHandle: str, role: str, state: str, audience: str, actorKind: str,
-    consentScope: str, consentRecordDigest: str, consentExpiresAt: ts, ownerConfirmed: bool, invitedByHandle: str,
-    notificationLevel: str, lastReadAt: ts, createdAt: ts, updatedAt: ts,
+    memberId: str(),
+    personId: str(),
+    memberKind: str(),
+    memberRole: str(),
+    memberState: str(),
+    memberAudience: str(),
+    notificationLevel: str(),
+    spaceId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const thread = object({
-  apiName: "Thread", displayName: "Thread", pluralDisplayName: "Threads",
-  description: "A reply thread in a threaded space, started from one message.",
-  primaryKey: "threadId", title: "threadId",
-  properties: { threadId: str, spaceId: str, rootMessageId: str, startedByMemberId: str, createdAt: ts },
-});
-
-export const message = object({
-  apiName: "Message", displayName: "Message", pluralDisplayName: "Messages",
-  description: "A message in a space (optionally in a thread). Agent turns of an agent chat (formerly ChatMessage) have role `agent`.",
-  primaryKey: "messageId", title: "messageId",
+export const objMessage = defineObject({
+  apiName: "Message",
+  displayName: "Message",
+  pluralDisplayName: "Messages",
+  description: "A single message posted in a space, authored by a user, agent, or system.",
+  primaryKeyPropertyApiName: "messageId",
+  titlePropertyApiName: "messageId",
+  implementsInterfaces: interfaceMapping,
   properties: {
-    messageId: str, spaceId: str, threadId: str, senderMemberId: str, role: str, text: str, state: str,
-    createdAt: ts, updatedAt: ts, revokedAt: ts,
+    messageId: str(),
+    messageState: str(),
+    messageRole: str(),
+    bodyText: str(),
+    isEdited: bool(),
+    isRevoked: bool(),
+    sentAt: ts(),
+    spaceId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const reaction = object({
-  apiName: "Reaction", displayName: "Reaction", pluralDisplayName: "Reactions",
-  description: "One emoji reaction by one member on one message.",
-  primaryKey: "reactionId", title: "emoji",
-  properties: { reactionId: str, messageId: str, memberId: str, emoji: str, createdAt: ts },
+export const objThread = defineObject({
+  apiName: "Thread",
+  displayName: "Thread",
+  pluralDisplayName: "Threads",
+  description: "A reply thread attached to a message within a space.",
+  primaryKeyPropertyApiName: "threadId",
+  titlePropertyApiName: "threadId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    threadId: str(),
+    rootMessageId: str(),
+    replyCount: int(),
+    lastReplyAt: ts(),
+    isClosed: bool(),
+    messageId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
 });
 
-export const mention = object({
-  apiName: "Mention", displayName: "Mention", pluralDisplayName: "Mentions",
-  description: "An @mention in a message: one member, or @all members of the space.",
-  primaryKey: "mentionId", title: "mentionId",
-  properties: { mentionId: str, messageId: str, mentionKind: str, mentionedMemberId: str, createdAt: ts },
+export const objMention = defineObject({
+  apiName: "Mention",
+  displayName: "Mention",
+  pluralDisplayName: "Mentions",
+  description: "An @-mention reference within a message pointing to a member or all members.",
+  primaryKeyPropertyApiName: "mentionId",
+  titlePropertyApiName: "mentionId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    mentionId: str(),
+    mentionKind: str(),
+    handle: str(),
+    isResolved: bool(),
+    messageId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
 });
 
-// ---------------------------------------------------------------------------
-// Link types
-// ---------------------------------------------------------------------------
-export const spaceMembers = link("yoro-space-members", space, "space", member, "members", "spaceId");
-export const spaceThreads = link("yoro-space-threads", space, "space", thread, "threads", "spaceId");
-export const spaceMessages = link("yoro-space-messages", space, "space", message, "messages", "spaceId");
-export const threadMessages = link("yoro-thread-messages", thread, "thread", message, "messages", "threadId");
-export const memberMessages = link("yoro-member-messages", member, "sender", message, "sentMessages", "senderMemberId");
-export const messageReactions = link("yoro-message-reactions", message, "message", reaction, "reactions", "messageId");
-export const memberReactions = link("yoro-member-reactions", member, "member", reaction, "reactions", "memberId");
-export const messageMentions = link("yoro-message-mentions", message, "message", mention, "mentions", "messageId");
-export const memberMentions = link("yoro-member-mentions", member, "mentionedMember", mention, "mentions", "mentionedMemberId");
-export const memberPerson = link("yoro-member-person", personRef, "person", member, "yoroMemberships", "personId");
+export const objReaction = defineObject({
+  apiName: "Reaction",
+  displayName: "Reaction",
+  pluralDisplayName: "Reactions",
+  description: "An emoji or symbol reaction added by a member to a message.",
+  primaryKeyPropertyApiName: "reactionId",
+  titlePropertyApiName: "reactionId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    reactionId: str(),
+    emojiSymbol: str(),
+    reactionCount: int(),
+    reactedAt: ts(),
+    messageId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
 
-// ---------------------------------------------------------------------------
-// Action types (validation rules: osdk/domain-rules.mts)
-// ---------------------------------------------------------------------------
-export const createSpace = createAction(space, "create-space", "New space / chat", "yoro.space.create: create a space, group chat, direct message or agent chat.", {
-  spaceId: "string", displayName: { type: "string", required: false, maxLength: 128 }, description: { type: "string", required: false, maxLength: 150 },
-  spaceType: { type: "string", oneOf: SPACE_TYPES }, threaded: "boolean", externalMembersAllowed: "boolean",
-  agentModelId: { type: "string", required: false }, createdByHandle: { type: "string", regex: HANDLE }, createdAt: "timestamp",
+export const linkSpaceHasMember = defineLink({
+  apiName: "spaceHasMember",
+  one: {
+    object: objSpace,
+    metadata: {
+      apiName: "members",
+      displayName: "members",
+      pluralDisplayName: "members",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMember,
+    metadata: {
+      apiName: "space",
+      displayName: "space",
+      pluralDisplayName: "space",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "spaceId",
 });
-export const updateSpace = modifyAction(space, "update-space", "Space details", "yoro.space.update: rename a space, change its description or whether outside people may join.", {
-  displayName: { type: "string", required: false, maxLength: 128 }, description: { type: "string", required: false, maxLength: 150 },
-  externalMembersAllowed: { type: "boolean", required: false }, updatedAt: "timestamp",
-});
-export const archiveSpace = modifyAction(space, "archive-space", "Archive / unarchive", "yoro.space.archive: archive a space (read-only) or bring it back.", {
-  state: { type: "string", oneOf: SPACE_STATES }, archivedAt: { type: "timestamp", required: false }, updatedAt: "timestamp",
-});
-export const deleteSpace = deleteAction(space, "delete-space", "Delete space", "yoro.space.delete: delete an archived space with no members, threads or messages left.");
 
-export const addMember = createAction(member, "add-member", "Add people / agent", "yoro.member.add: invite a Person (renrakusaki) or add an agent. Inviting outside the owned org is external transmission and passes the KOTOBA-164 consent gate.", {
-  memberId: "string", spaceId: "string", memberKind: { type: "string", oneOf: MEMBER_KINDS }, personId: { type: "string", required: false },
-  agentHandle: { type: "string", required: false, regex: HANDLE }, role: { type: "string", oneOf: MEMBER_ROLES }, state: { type: "string", oneOf: ["invited", "joined"] },
-  audience: { type: "string", oneOf: MEMBER_AUDIENCES }, actorKind: { type: "string", oneOf: ["human", "agent"] }, ownerConfirmed: "boolean", consentRecordDigest: { type: "string", required: false, regex: "^[0-9a-f]{64}$" },
-  consentExpiresAt: { type: "timestamp", required: false }, invitedByHandle: { type: "string", regex: HANDLE }, createdAt: "timestamp",
+export const linkSpaceHasMessage = defineLink({
+  apiName: "spaceHasMessage",
+  one: {
+    object: objSpace,
+    metadata: {
+      apiName: "messages",
+      displayName: "messages",
+      pluralDisplayName: "messages",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMessage,
+    metadata: {
+      apiName: "space",
+      displayName: "space",
+      pluralDisplayName: "space",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "spaceId",
 });
-export const updateMember = modifyAction(member, "update-member", "Member settings", "yoro.member.update: accept an invite, change role or notification level.", {
-  state: { type: "string", required: false, oneOf: ["joined"] }, role: { type: "string", required: false, oneOf: MEMBER_ROLES },
-  notificationLevel: { type: "string", required: false, oneOf: NOTIFICATION_LEVELS }, updatedAt: "timestamp",
-});
-export const markSpaceRead = modifyAction(member, "mark-space-read", "Mark as read", "yoro.member.read: move a member's read position forward.", {
-  lastReadAt: "timestamp",
-});
-export const leaveSpace = modifyAction(member, "leave-space", "Leave / remove", "yoro.member.leave: a member leaves (or is removed from) a space.", {
-  state: { type: "string", oneOf: ["left"] }, updatedAt: "timestamp",
-});
-export const deleteMember = deleteAction(member, "delete-member", "Forget member", "yoro.member.delete: delete the record of a member who left.");
 
-export const startThread = createAction(thread, "start-thread", "Reply in thread", "yoro.thread.start: start a thread from a top-level message of a threaded space.", {
-  threadId: "string", spaceId: "string", rootMessageId: "string", startedByMemberId: "string", createdAt: "timestamp",
+export const linkMessageHasThread = defineLink({
+  apiName: "messageHasThread",
+  one: {
+    object: objMessage,
+    metadata: {
+      apiName: "threads",
+      displayName: "threads",
+      pluralDisplayName: "threads",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objThread,
+    metadata: {
+      apiName: "rootMessage",
+      displayName: "rootMessage",
+      pluralDisplayName: "rootMessage",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "messageId",
 });
-export const deleteThread = deleteAction(thread, "delete-thread", "Delete thread", "yoro.thread.delete: delete a thread with no replies left.");
 
-export const postMessage = createAction(message, "post-message", "Send", "yoro.message.post: a joined member posts in an active space (agents only into spaces without outside members).", {
-  messageId: "string", spaceId: "string", threadId: { type: "string", required: false }, senderMemberId: "string",
-  role: { type: "string", oneOf: MESSAGE_ROLES }, text: { type: "string", minLength: 1, maxLength: 4096 }, createdAt: "timestamp",
+export const linkMessageHasMention = defineLink({
+  apiName: "messageHasMention",
+  one: {
+    object: objMessage,
+    metadata: {
+      apiName: "mentions",
+      displayName: "mentions",
+      pluralDisplayName: "mentions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMention,
+    metadata: {
+      apiName: "message",
+      displayName: "message",
+      pluralDisplayName: "message",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "messageId",
 });
-export const editMessage = modifyAction(message, "edit-message", "Edit", "yoro.message.edit: the sender edits the text.", {
-  text: { type: "string", minLength: 1, maxLength: 4096 }, updatedAt: "timestamp",
-});
-// From app-itonami-messenger (Bot item 1204): PrivateMessage `revoked` is a Message state that
-// cannot be undone; the delivery layer (todoke/revoke-message) propagates it through snapshots.
-export const revokeMessage = modifyAction(message, "revoke-message", "Unsend", "yoro.message.revoke: the sender unsends a message for everyone; the text is cleared and this cannot be undone.", {
-  state: { type: "string", oneOf: ["revoked"] }, revokedAt: "timestamp",
-});
-export const deleteMessage = deleteAction(message, "delete-message", "Delete", "yoro.message.delete: delete a message without reactions, mentions or a thread left.");
 
-export const addReaction = createAction(reaction, "add-reaction", "React", "yoro.reaction.add: a joined member reacts with an emoji (once per emoji).", {
-  reactionId: "string", messageId: "string", memberId: "string", emoji: { type: "string", minLength: 1, maxLength: 32 }, createdAt: "timestamp",
+export const linkMessageHasReaction = defineLink({
+  apiName: "messageHasReaction",
+  one: {
+    object: objMessage,
+    metadata: {
+      apiName: "reactions",
+      displayName: "reactions",
+      pluralDisplayName: "reactions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objReaction,
+    metadata: {
+      apiName: "message",
+      displayName: "message",
+      pluralDisplayName: "message",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "messageId",
 });
-export const removeReaction = deleteAction(reaction, "remove-reaction", "Remove reaction", "yoro.reaction.remove: take a reaction back.");
 
-export const addMention = createAction(mention, "add-mention", "@mention", "yoro.mention.add: record an @mention of a member, or @all, in a message.", {
-  mentionId: "string", messageId: "string", mentionKind: { type: "string", oneOf: MENTION_KINDS }, mentionedMemberId: { type: "string", required: false }, createdAt: "timestamp",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "yoroChatOntologyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "yoroChatOntologyGovernedRecords",
+      displayName: "yoroChatOntologyGovernedRecords",
+      pluralDisplayName: "yoroChatOntologyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSpace,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
-export const removeMention = deleteAction(mention, "remove-mention", "Remove mention", "yoro.mention.remove: drop a mention (when the text is edited).");
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "yoroChatOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "yoroChatOntologyDomainItems",
+      displayName: "yoroChatOntologyDomainItems",
+      pluralDisplayName: "yoroChatOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSpace,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionCreateSpace = defineCreateObjectAction({
+  objectType: objSpace,
+  apiName: "create-space",
+  displayName: "Create Space",
+  description: "Creates a new space of the specified type with an initial display name and optional model binding for agent-chat spaces.",
+  status: "active",
+  parameterConfiguration: {
+    spaceId: reqStr(),
+    spaceType: reqStr(),
+    spaceState: reqStr(),
+    displayName: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPostMessage = defineCreateObjectAction({
+  objectType: objMessage,
+  apiName: "post-message",
+  displayName: "Post Message",
+  description: "Posts a new message in a space authored by the acting member, with optional mentions and thread attachment.",
+  status: "active",
+  parameterConfiguration: {
+    messageId: reqStr(),
+    messageState: reqStr(),
+    messageRole: reqStr(),
+    bodyText: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionEditMessage = defineCreateObjectAction({
+  objectType: objMessage,
+  apiName: "edit-message",
+  displayName: "Edit Message",
+  description: "Modifies the body text of an existing message and marks it as edited.",
+  status: "active",
+  parameterConfiguration: {
+    messageId: reqStr(),
+    messageState: reqStr(),
+    messageRole: reqStr(),
+    bodyText: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionArchiveSpace = defineCreateObjectAction({
+  objectType: objSpace,
+  apiName: "archive-space",
+  displayName: "Archive Space",
+  description: "Archives a space, preventing further messages and marking all members as left.",
+  status: "active",
+  parameterConfiguration: {
+    spaceId: reqStr(),
+    spaceType: reqStr(),
+    spaceState: reqStr(),
+    displayName: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionAddReaction = defineCreateObjectAction({
+  objectType: objReaction,
+  apiName: "add-reaction",
+  displayName: "Add Reaction",
+  description: "Adds an emoji reaction to a message by a member.",
+  status: "active",
+  parameterConfiguration: {
+    reactionId: reqStr(),
+    emojiSymbol: reqStr(),
+    reactionCount: reqInt(),
+    reactedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionStartThread = defineCreateObjectAction({
+  objectType: objThread,
+  apiName: "start-thread",
+  displayName: "Start Thread",
+  description: "Creates a new reply thread attached to an existing message within a space.",
+  status: "active",
+  parameterConfiguration: {
+    threadId: reqStr(),
+    rootMessageId: reqStr(),
+    replyCount: reqInt(),
+    lastReplyAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
