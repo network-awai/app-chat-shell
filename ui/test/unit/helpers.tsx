@@ -1,5 +1,4 @@
 import { render } from "@testing-library/react";
-import { AwaiProvider } from "../../src/awai-osdk/osdk.js";
 import { createTestHost } from "../../src/awai-osdk/host.js";
 import { App } from "../../src/App.js";
 import { createYoroEngine, ME } from "../../src/runtime.js";
@@ -9,14 +8,10 @@ export function memoryStorage() {
   return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), map: m };
 }
 
-export function renderYoro(opts: { storage?: ReturnType<typeof memoryStorage>; host?: ReturnType<typeof createTestHost> } = {}) {
-  const storage = opts.storage ?? memoryStorage();
+export function renderYoro() {
+  const storage = memoryStorage();
   const engine = createYoroEngine({ storage });
-  const host = opts.host ?? createTestHost({ person: { personId: "person-test-hinata", label: "日向さん" } });
-  const utils = render(
-    <AwaiProvider client={engine.createClient()} engine={engine} host={host} me={ME}>
-      <App />
-    </AwaiProvider>,
-  );
+  const host = createTestHost();
+  const utils = render(<App client={engine.createClient()} engine={engine} host={host} me={ME} />);
   return { ...utils, engine, host, storage };
 }

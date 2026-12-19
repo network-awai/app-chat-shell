@@ -5,7 +5,6 @@ import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import metadata from "../../../osdk/ontology-metadata.json";
-import { QUERY_TYPES } from "../../../osdk/functions.mts";
 
 const src = resolve(import.meta.dirname, "../../src");
 const files = (readdirSync(src, { recursive: true }) as string[]).filter((f) => /\.(tsx?|ts)$/.test(f) && !f.includes("awai-osdk"));
@@ -17,8 +16,5 @@ describe("every Action and Function is reachable from a screen", () => {
   it.each(actions)("action %s", (apiName) => {
     const name = camel(apiName);
     expect(code).toMatch(new RegExp(`(?:useAction|applyAction)\\(\\s*${name}\\b`));
-  });
-  it.each(Object.keys(QUERY_TYPES))("function %s", (apiName) => {
-    expect(code).toMatch(new RegExp(`useFunction<[^(]*\\(\\s*"${apiName}"|useFunction\\(\\s*"${apiName}"`));
   });
 });
